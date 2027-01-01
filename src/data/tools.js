@@ -1,0 +1,26 @@
+import { Binary, Braces, CircuitBoard, Code2, Database, Globe } from "lucide-react";
+import { lazy } from "react";
+
+export const TOOLS = [
+  { slug: "pseudocode", title: "Pseudocode", blurb: "Run Cambridge pseudocode and get a trace table for it.", Icon: Braces, Component: lazy(() => import("../tools/Pseudocode")) },
+  { slug: "python", title: "Python", blurb: "Write and run Python 3 without installing anything.", Icon: Code2, Component: lazy(() => import("../tools/Python")) },
+  { slug: "sql", title: "SQL", blurb: "Query a practice database of students and classes.", Icon: Database, Component: lazy(() => import("../tools/Sql")) },
+  { slug: "web", title: "Web page", blurb: "Write HTML, CSS and JavaScript beside the finished page.", Icon: Globe, Component: lazy(() => import("../tools/Web")) },
+  { slug: "logic", title: "Logic gates", blurb: "Turn an expression into a circuit and a truth table.", Icon: CircuitBoard, Component: lazy(() => import("../tools/Logic")) },
+  { slug: "numbers", title: "Number bases", blurb: "Convert denary, binary and hexadecimal, with the working.", Icon: Binary, Component: lazy(() => import("../tools/Numbers")) },
+];
+export const findTool = (slug) => TOOLS.find((t) => t.slug === slug);
+
+/** Which tool runs each kind of code block in a lesson. */
+export const TOOL_FOR = { pseudocode: "pseudocode", python: "python", sql: "sql", html: "web", javascript: "web", logic: "logic" };
+
+const SIM = "https://simulators.almairaaj.com/";
+export const SIMULATORS = [
+  { slug: "binary-and-hexadecimal", title: "Binary and Hexadecimal", blurb: "Flip eight bits and read them three ways." },
+  { slug: "sorting-and-searching", title: "Sorting and Searching", blurb: "Step through three sorts and two searches." },
+  { slug: "network-topologies", title: "Network Topologies", blurb: "Send messages across a network, then break it." },
+  { slug: "packet-switching", title: "Packet Switching", blurb: "Split a message up and watch each packet's route." },
+  { slug: "hard-disk", title: "Hard Disk Drive", blurb: "Take a drive apart and watch it find data." },
+  { slug: "optical-storage", title: "Optical Storage", blurb: "See how a laser reads CDs, DVDs and Blu-rays." },
+].map((s) => ({ ...s, url: SIM + s.slug, thumb: `/thumbs/${s.slug}.webp` }));
+export const findSimulator = (slug) => SIMULATORS.find((s) => s.slug === slug);
