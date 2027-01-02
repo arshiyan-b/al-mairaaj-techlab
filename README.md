@@ -30,6 +30,8 @@ npm run build   # makes dist/
 
 Everything under `/caie`, `/akueb` or `/pearson` shows that board only: its menus, search, tools and footer. `useBoard` in `src/ui/bits.jsx` decides, from the address. A tool that belongs to certain boards lists them in `src/data/tools.js`.
 
+Python waits at `input()` with the help of a small service worker, `public/python-input-sw.js`. It needs HTTPS (or localhost). Without it, the tool asks for the inputs before running.
+
 The moving background is `src/ui/Background.jsx`. It is faint on lessons and tools, and students can pause it from the footer.
 
 Addresses are `/board/subject/topic/lesson`, for example `/caie/o-level-computer-science/3-hardware/cpu`.
