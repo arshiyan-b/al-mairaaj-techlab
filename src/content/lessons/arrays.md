@@ -7,6 +7,7 @@ tools: pseudocode, python
 An **array** holds many values of the same type under one name. An **index** picks out one of them. Without an array, 30 marks would need 30 variables.
 
 ## One dimension
+::: others
 ```pseudocode inputs=Ali,Sara,Hamza
 DECLARE Names : ARRAY[1:3] OF STRING
 DECLARE Index : INTEGER
@@ -17,12 +18,32 @@ FOR Index <- 3 TO 1 STEP -1
     OUTPUT Names[Index]
 NEXT Index
 ```
+:::
 
+::: pearson
+```pearson
+SET Names TO ['Ali', 'Sara', 'Hamza']
+FOR Index FROM LENGTH (Names) - 1 TO 0 STEP -1 DO
+    SEND Names[Index] TO DISPLAY
+END FOR
+SET Names[1] TO 'Maryam'
+SET Names TO Names & 'Bilal'
+SEND Names TO DISPLAY
+```
+:::
+
+::: others
 `ARRAY[1:3]` says the first index is 1 and the last is 3. Asking for `Names[4]` is an error.
+:::
+
+::: pearson
+The first index is 0, so three names are at positions 0, 1 and 2. Asking for `Names[3]` would be an error. `&` adds an item to the end.
+:::
 
 ## Two dimensions
 A 2D array is a table. Give the row first, then the column, and use one loop inside another to visit every place.
 
+::: others
 ```pseudocode
 DECLARE Grid : ARRAY[1:3, 1:4] OF INTEGER
 DECLARE Row, Column : INTEGER
@@ -33,6 +54,20 @@ FOR Row <- 1 TO 3
 NEXT Row
 OUTPUT "Row 2, column 3 holds ", Grid[2, 3]
 ```
+:::
+
+::: pearson
+```pearson
+SET Grid TO [[1, 2, 3, 4], [2, 4, 6, 8], [3, 6, 9, 12]]
+FOR Row FROM 0 TO 2 DO
+    SET Total TO 0
+    FOR Column FROM 0 TO 3 DO
+        SET Total TO Total + Grid[Row, Column]
+    END FOR
+    SEND 'Row ' & Row & ' adds up to ' & Total TO DISPLAY
+END FOR
+```
+:::
 
 ## Lists in Python
 Python uses **lists**. They start at index **0**, can grow and shrink, and can mix types.
@@ -69,7 +104,7 @@ Two-dimensional array :: An array with rows and columns, needing two indexes.
 List :: Python's version of an array. It can change size and starts at index 0.
 
 # Quiz
-? How many values can DECLARE Marks : ARRAY[0:9] OF INTEGER hold?
+? An array has positions 0 to 9. How many values can it hold?
 + 10
 - 9
 - 0
@@ -84,7 +119,7 @@ List :: Python's version of an array. It can change size and starts at index 0.
 ? Which structure visits every place in a 2D array?
 + One loop inside another
 - A single IF
-- A CASE statement
+- Two separate variables
 - Two loops, one after the other
 ! For each row, the inner loop goes through every column.
 ? Why use an array for 30 marks instead of 30 variables?

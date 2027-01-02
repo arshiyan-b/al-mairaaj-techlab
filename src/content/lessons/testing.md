@@ -15,6 +15,7 @@ tools: pseudocode
 | Format | Matches a pattern | A date as DD/MM/YYYY |
 | Check digit | The last digit matches a calculation | A barcode |
 
+::: others
 ```pseudocode inputs=150,-4,73
 DECLARE Mark : INTEGER
 OUTPUT "Enter a mark from 0 to 100"
@@ -25,6 +26,19 @@ WHILE Mark < 0 OR Mark > 100 DO
 ENDWHILE
 OUTPUT "Accepted: ", Mark
 ```
+:::
+
+::: pearson
+```pearson inputs=150,-4,73
+SEND 'Enter a mark from 0 to 100' TO DISPLAY
+RECEIVE Mark FROM (INTEGER) KEYBOARD
+WHILE Mark < 0 OR Mark > 100 DO
+    SEND 'That is not between 0 and 100. Try again' TO DISPLAY
+    RECEIVE Mark FROM (INTEGER) KEYBOARD
+END WHILE
+SEND 'Accepted: ' & Mark TO DISPLAY
+```
+:::
 
 ## Verification
 **Verification** checks that data was copied correctly.
@@ -47,7 +61,7 @@ For a mark from 0 to 100:
 - A **run-time error** stops the program while it runs, such as dividing by zero.
 
 ## Trace tables
-A **trace table** records each variable as you follow an algorithm by hand. Give each variable a column, and one for OUTPUT. Write a value only when it changes, and don't skip lines because you think you know what they do. The pseudocode tool makes one for any program, so you can check yours.
+A **trace table** records each variable as you follow an algorithm by hand. Give each variable a column, and one for the output. Write a value only when it changes, and don't skip lines because you think you know what they do. The pseudocode tool makes one for any program, so you can check yours.
 
 # Terms
 Validation :: The program checking that data is sensible.

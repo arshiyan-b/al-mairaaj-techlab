@@ -3,8 +3,9 @@ import assert from "node:assert/strict";
 import { readdirSync, readFileSync, existsSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { COURSES } from "../src/lib/catalogue.js";
-import { parseLesson } from "../src/lib/lessonText.js";
+import { lessonFor, parseLesson } from "../src/lib/lessonText.js";
 import { run } from "../src/lib/pseudocode.js";
+import { run as runPearson } from "../src/lib/pearson.js";
 import { parseLogic } from "../src/lib/logic.js";
 
 const dir = new URL("../src/content/lessons/", import.meta.url);
@@ -44,8 +45,8 @@ test("lessons are complete", () => {
 test("pseudocode and logic examples run", () => {
   for (const l of lessons) for (const b of l.blocks) {
     if (b.lang === "logic") parseLogic(b.code);
-    if (b.lang !== "pseudocode") continue;
-    const r = run(b.code, b.inputs);
+    if (b.lang !== "pseudocode" && b.lang !== "pearson") continue;
+    const r = b.lang === "pearson" ? runPearson(b.code, { inputs: b.inputs }) : run(b.code, b.inputs);
     assert.equal(r.error, null, `${l.slug}: ${JSON.stringify(r.error)}`);
     assert.deepEqual(r.notes, [], l.slug);
     assert.ok(r.output.length, l.slug);
@@ -56,4 +57,14 @@ test("Python examples run", { skip: spawnSync("python3", ["--version"]).status !
     const r = spawnSync("python3", ["-c", b.code], { input: b.inputs.join("\n"), encoding: "utf8" });
     assert.equal(r.status, 0, `${l.slug}: ${r.stderr}`);
   }
+});
+
+test("each board's students see only their own pseudocode", () => {
+  for (const c of COURSES.filter((x) => x.dialect === "pearson")) for (const slug of c.lessons) {
+    const l = lessonFor(lessons.find((x) => x.slug === slug), "pearson");
+    assert.ok(!l.blocks.some((b) => b.lang === "pseudocode"), slug);
+    assert.doesNotMatch(JSON.stringify([l.blocks, l.terms]), /DECLARE|CALL |ENDIF|ENDWHILE|<-|Cambridge|CAIE/, slug);
+    assert.ok(l.quiz.length >= 4 && l.terms.length >= 4, slug);
+  }
+  for (const l of lessons) assert.ok(!lessonFor(l).blocks.some((b) => b.lang === "pearson"), l.slug);
 });

@@ -570,7 +570,7 @@ export const BOARDS = [
     topicWord: "Topic",
     courses: [
       {
-        slug: "igcse-computer-science", class: "IGCSE", title: "Computer Science", codes: ["4CP0"],
+        slug: "igcse-computer-science", class: "IGCSE", title: "Computer Science", codes: ["4CP0"], dialect: "pearson",
         exams: "Exams since 2019", source: PEARSON + "International%20GCSE/computer-science/2017/teaching-and-learning-materials/international-gcse-computer-science-getting-started-guide.pdf",
         syllabus: `
 # Papers 1 and 2: Principles of Computer Science, and Application of Computational Thinking | 2 hours and 3 hours | 80 marks each | 50% each | Both papers cover every topic. Paper 2 is a practical exam on a computer.

@@ -52,7 +52,7 @@ export default function Web() {
   return (
     <div className="grid gap-6 lg:grid-cols-2">
       <div className="min-w-0 space-y-4">
-        <Editor label="HTML, CSS and JavaScript" value={code} onChange={setCode} onRun={go} height="32rem" />
+        <Editor lang="html" label="HTML, CSS and JavaScript" value={code} onChange={setCode} onRun={go} height="32rem" />
         <button type="button" onClick={go} className="btn-solid w-full sm:w-auto"><Play className="h-4 w-4" aria-hidden="true" /> Show the page</button>
       </div>
       <div className="min-w-0 space-y-5">

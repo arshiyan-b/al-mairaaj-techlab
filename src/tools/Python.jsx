@@ -41,7 +41,7 @@ export default function Python() {
   return (
     <div className="grid gap-6 lg:grid-cols-2">
       <div className="min-w-0 space-y-4">
-        <Editor label="Python code" value={code} onChange={(v) => { setCode(v); setError(null); }} onRun={go} errorLine={error?.line} height="26rem" />
+        <Editor lang="python" label="Python code" value={code} onChange={(v) => { setCode(v); setError(null); }} onRun={go} errorLine={error?.line} height="26rem" />
         <Inputs value={inputs} onChange={setInputs} />
         {status === "running"
           ? <button type="button" onClick={stop} className="btn-line w-full sm:w-auto"><Square className="h-4 w-4" aria-hidden="true" /> Stop</button>

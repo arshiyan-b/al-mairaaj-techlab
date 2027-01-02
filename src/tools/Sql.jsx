@@ -50,7 +50,7 @@ export default function Sql() {
   return (
     <div className="grid gap-6 lg:grid-cols-2">
       <div className="min-w-0 space-y-4">
-        <Editor label="SQL" value={code} onChange={setCode} onRun={go} height="16rem" />
+        <Editor lang="sql" label="SQL" value={code} onChange={setCode} onRun={go} height="16rem" />
         <div className="flex flex-wrap gap-3">
           <button type="button" onClick={go} disabled={!ready} className="btn-solid flex-1 sm:flex-none"><Play className="h-4 w-4" aria-hidden="true" /> Run</button>
           <button type="button" onClick={() => { reset(); setResult(null); setNote("The database is back to how it started."); }} disabled={!ready} className="btn-line flex-1 sm:flex-none">Reset the database</button>

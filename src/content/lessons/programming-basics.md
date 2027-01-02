@@ -7,6 +7,7 @@ tools: pseudocode, python
 ## Variables and constants
 A **variable** is a named place in memory whose value can change. A **constant** keeps the same value while the program runs. Using one makes a program easier to read, and if the value ever changes you edit one line.
 
+::: others
 ```pseudocode inputs=12
 CONSTANT Price <- 150
 DECLARE Tickets : INTEGER
@@ -16,6 +17,18 @@ INPUT Tickets
 Cost <- Tickets * Price
 OUTPUT "Total: Rs ", Cost
 ```
+:::
+
+::: pearson
+```pearson inputs=12
+CONST INTEGER Price
+SET Price TO 150
+SEND 'How many tickets?' TO DISPLAY
+RECEIVE Tickets FROM (INTEGER) KEYBOARD
+SET Cost TO Tickets * Price
+SEND 'Total: Rs ' & Cost TO DISPLAY
+```
+:::
 
 The same program in Python:
 
@@ -38,12 +51,23 @@ console.log("Total: Rs " + cost);
 Input from a keyboard arrives as text. Python needs `int()` and JavaScript needs `Number()` to turn it into a number you can calculate with.
 
 ## Data types
+::: others
 | Type | Holds | Example | In Python |
 | INTEGER | Whole numbers | 42 | int |
 | REAL | Numbers with a decimal part | 3.5 | float |
 | CHAR | One character | 'A' | str |
 | STRING | Any number of characters | "Karachi" | str |
 | BOOLEAN | TRUE or FALSE | TRUE | bool |
+:::
+
+::: pearson
+| Type | Holds | Example | In Python |
+| INTEGER | Whole numbers | 42 | int |
+| REAL | Numbers with a decimal part | 3.5 | float |
+| CHARACTER | One character | 'A' | str |
+| STRING | Any number of characters | "Karachi" | str |
+| BOOLEAN | TRUE or FALSE | TRUE | bool |
+:::
 
 Store a phone number as a STRING. It can start with 0, and you never do arithmetic with it.
 
@@ -59,7 +83,13 @@ Store a phone number as a STRING. It can start with 0, and you never do arithmet
 MOD is worth knowing well. `Number MOD 2 = 0` tells you a number is even, and `Number MOD 10` gives its last digit.
 
 ## Working with text
+::: others
 Cambridge pseudocode has `LENGTH`, `UCASE`, `LCASE` and `SUBSTRING`. The first character is at position 1, but in Python and JavaScript it is at position 0.
+:::
+
+::: pearson
+Join text with `&`, and count its characters with `LENGTH (Name)`. Pick out one character with an index: `Name[0]` is the first, as in Python and JavaScript.
+:::
 
 # Terms
 Variable :: A named place in memory whose value can change.

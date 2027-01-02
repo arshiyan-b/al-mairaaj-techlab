@@ -21,6 +21,10 @@ npm run build   # makes dist/
 | `src/content/lessons` | One text file for each lesson. See `docs/writing-lessons.md` |
 | `src/data/tools.js` | The tools, and links to the simulators |
 | `src/lib/pseudocode.js` | The Cambridge pseudocode interpreter |
+| `src/lib/pearson.js` | The Pearson 4CP0 pseudocode interpreter, which also records each step |
+| `src/pages/pearson` | The pages made for 4CP0: overview, playground, command set, past papers |
+| `src/data/pearson*.js` | The playground's example programs, the command reference, and the past papers guide |
+| `src/index.css` | The colours for both themes, and one for each exam board |
 | `src/tools` | The screen for each tool |
 | `src/pages` | The pages |
 

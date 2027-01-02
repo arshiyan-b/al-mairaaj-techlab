@@ -1,10 +1,12 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { COURSES, fullName } from "../lib/catalogue";
-import { TOOLS } from "../data/tools";
+import { PEARSON_HOME, TOOLS } from "../data/tools";
 
 const INDEX = [
-  ...TOOLS.map((t) => ({ title: t.title, where: "Tool", to: `/tools/${t.slug}`, text: `${t.title} ${t.blurb} tool` })),
+  { title: "Pearson command set", where: "Pearson IGCSE Computer Science 4CP0", to: `${PEARSON_HOME}/command-set`, text: "pearson pseudocode command set reference syntax keywords 4cp0" },
+  { title: "Pearson past papers guide", where: "Pearson IGCSE Computer Science 4CP0", to: `${PEARSON_HOME}/past-papers`, text: "pearson past papers questions exam 4cp0" },
+  ...TOOLS.map((t) => ({ title: t.title, where: "Tool", to: t.to, text: `${t.title} ${t.blurb} tool` })),
   ...COURSES.map((c) => ({ title: `${c.title} ${c.codes.join(" / ")}`, where: `${c.boardLabel} ${c.class}`, to: c.path, text: `${fullName(c)} ${c.short || ""}` })),
   ...COURSES.flatMap((c) => c.topics.flatMap((t) => [
     { title: t.title, where: `${fullName(c)}, ${c.topicWord.toLowerCase()} ${t.number}`, to: `${c.path}/${t.slug}`, text: `${t.title} ${fullName(c)} ${c.short || ""}` },
@@ -34,7 +36,7 @@ export default function SearchDialog({ onClose }) {
   };
   return (
     <dialog ref={box} aria-label="Search" onClose={onClose} onClick={(e) => e.target === box.current && box.current.close()}
-      className="mx-auto mt-[8vh] w-[min(40rem,calc(100%-2rem))] rounded-2xl bg-page p-0 text-ink backdrop:bg-abyss/60">
+      className="mx-auto mt-[8vh] w-[min(40rem,calc(100%-2rem))] rounded-3xl border border-line bg-card p-0 text-ink backdrop:bg-abyss/60">
       <div className="p-4">
         <input autoFocus type="search" value={query} onChange={(e) => { setQuery(e.target.value); setAt(0); }} onKeyDown={onKey}
           aria-label="Search" placeholder="A topic, subject or code, like encryption 0478" className="field text-base" />

@@ -1,68 +1,80 @@
-@import "@fontsource-variable/lexend";
+@import "@fontsource-variable/bricolage-grotesque";
+@import "@fontsource-variable/figtree";
 @import "@fontsource-variable/jetbrains-mono";
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+/* The palette comes from a code editor: a midnight background, and one syntax
+   colour for each exam board. Marigold, from Al Mairaaj, is the cursor and the
+   colour of anything you press to go. */
 :root {
-  --page: 255 255 255; --mist: 234 243 241; --ink: 18 48 47; --muted: 77 102 100; --line: 207 224 221;
-  --sea: 15 118 110; --solid: 15 118 110; --onsolid: 255 255 255; --bad: 180 52 28;
+  --page: 246 247 255; --card: 255 255 255; --mist: 232 235 253; --ink: 22 25 58; --muted: 85 90 132; --line: 211 215 243;
+  --sea: 62 69 196; --solid: 255 194 71; --onsolid: 28 22 56; --bad: 186 42 32; --good: 11 112 66;
+  --caie: 186 50 28; --akueb: 11 112 66; --pearson: 4 98 148; --board: var(--sea);
   color-scheme: light;
 }
 .dark {
-  --page: 4 27 28; --mist: 9 41 42; --ink: 234 243 241; --muted: 169 198 194; --line: 32 72 71;
-  --sea: 104 205 193; --solid: 104 205 193; --onsolid: 4 27 28; --bad: 255 143 115;
+  --page: 14 16 40; --card: 24 27 60; --mist: 35 39 82; --ink: 239 241 255; --muted: 172 178 219; --line: 51 56 106;
+  --sea: 155 183 255; --solid: 255 194 71; --onsolid: 28 22 56; --bad: 255 142 122; --good: 111 227 165;
+  --caie: 255 142 122; --akueb: 111 227 165; --pearson: 98 208 255;
   color-scheme: dark;
 }
+.b-caie { --board: var(--caie); }
+.b-akueb { --board: var(--akueb); }
+.b-pearson { --board: var(--pearson); }
 
 @layer base {
   html { scroll-padding-top: 5rem; }
-  body { @apply bg-page font-sans leading-relaxed text-ink antialiased; }
-  h1, h2, h3 { @apply font-semibold leading-tight; letter-spacing: -0.02em; text-wrap: balance; }
+  body { @apply bg-page font-sans text-[1.0625rem] leading-relaxed text-ink antialiased; }
+  h1, h2, h3 { @apply font-display font-bold leading-[1.08]; letter-spacing: -0.02em; text-wrap: balance; }
   /* Students need to see the characters they type: <- and <= stay as two. */
-  .font-mono, code, pre { font-variant-ligatures: none; }
+  .font-mono, code, pre, textarea { font-variant-ligatures: none; }
   button, a, input, textarea { -webkit-tap-highlight-color: transparent; }
   :focus-visible { outline: 3px solid theme("colors.marigold"); outline-offset: 2px; }
+  :root:not(.dark) :focus-visible { outline-color: rgb(var(--sea)); }
 }
 
 @layer components {
-  .wrap { @apply mx-auto w-full max-w-7xl px-5 sm:px-8; }
-  .btn { @apply inline-flex min-h-[44px] items-center justify-center gap-2 rounded-xl px-5 text-sm font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50; }
-  .btn-solid { @apply btn bg-solid text-onsolid hover:bg-solid/85; }
-  .btn-line { @apply btn border border-line bg-page text-ink hover:border-sea; }
-  .link { @apply font-medium text-sea underline decoration-sea/40 underline-offset-4 hover:decoration-sea; }
-  .field { @apply min-h-[44px] w-full rounded-xl border border-line bg-page px-3 text-ink placeholder:text-muted; }
-  .no-scrollbar { scrollbar-width: none; }
-  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .wrap { @apply mx-auto w-full max-w-[84rem] px-5 sm:px-8; }
+  .btn { @apply inline-flex min-h-[46px] items-center justify-center gap-2 rounded-full px-6 font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-solid { @apply btn bg-solid text-onsolid hover:bg-[#ffd27a]; }
+  .btn-line { @apply btn border border-line bg-card text-ink hover:border-sea; }
+  .chip { @apply inline-flex min-h-[40px] items-center gap-2 rounded-full border border-line bg-card px-4 text-[0.9375rem] font-medium hover:border-sea; }
+  .link { @apply font-semibold text-sea underline decoration-sea/40 underline-offset-4 hover:decoration-sea; }
+  .field { @apply min-h-[46px] w-full rounded-xl border border-line bg-card px-3.5 text-ink placeholder:text-muted; }
+  .card { @apply rounded-3xl border border-line bg-card; }
 
-  /* The teal stroke that runs through the Al Mairaaj logo, drawn here as the
-     line that connects the three boards and drops down into each one. */
-  .stroke-line { --w: 10px; position: relative; }
-  .stroke-line > * { position: relative; padding-top: 3.25rem; }
-  .stroke-line > *::before {
-    content: ""; position: absolute; top: 0; left: 0; width: calc(100% + var(--gap)); height: var(--w); background: rgb(var(--sea));
+  /* The faint dots of a design canvas, fading away from the top of a page */
+  .dots {
+    background-image: radial-gradient(rgb(var(--line)) 1.2px, transparent 1.2px); background-size: 26px 26px;
+    mask-image: linear-gradient(#000, transparent); -webkit-mask-image: linear-gradient(#000, transparent);
   }
-  .stroke-line > *:last-child::before { width: 100%; }
-  .stroke-line > *::after {
-    content: ""; position: absolute; top: 0; left: 0; width: 22px; height: 40px; background: rgb(var(--sea));
-    clip-path: polygon(0 0, 10px 0, 10px 26px, 22px 40px, 11px 40px, 0 27px);
-  }
-  .stroke-line { --gap: 0px; row-gap: 3rem; }
-  @media (min-width: 1024px) { .stroke-line { --gap: 3rem; column-gap: var(--gap); } }
 
   .prose-lab > * + * { margin-top: 1rem; }
-  .prose-lab h2 { @apply pt-6 text-2xl; }
+  .prose-lab h2 { @apply pt-7 text-[1.7rem]; }
   .prose-lab :is(ul, ol) { @apply space-y-1.5 pl-6; }
   .prose-lab ul { list-style: disc; }
   .prose-lab ol { list-style: decimal; }
-  .prose-lab li::marker { color: rgb(var(--sea)); }
-  .prose-lab code { @apply rounded bg-mist px-1.5 py-0.5 font-mono text-[0.9em]; }
-  .prose-lab blockquote { @apply rounded-xl bg-mist px-5 py-4; }
+  .prose-lab li::marker { color: rgb(var(--board)); }
+  .prose-lab :not(pre) > code { @apply rounded-md bg-mist px-1.5 py-0.5 font-mono text-[0.88em]; }
+  .prose-lab blockquote { @apply rounded-2xl bg-mist px-5 py-4; }
 
-  .grid-table { @apply w-full border-collapse text-sm; }
-  .grid-table :is(th, td) { @apply border border-line px-3 py-2 text-left align-top; }
+  .grid-table { @apply w-full border-collapse text-base; }
+  .grid-table :is(th, td) { @apply border border-line px-3.5 py-2.5 text-left align-top; }
   .grid-table th { @apply bg-mist font-semibold; }
+
+  /* Code colours, used on the dark code panels in both themes */
+  .tk-key { color: #c9a8ff; font-weight: 600; }
+  .tk-type { color: #62d0ff; }
+  .tk-text { color: #ffc247; }
+  .tk-num { color: #6fe3a5; }
+  .tk-note { color: #8c93c9; font-style: italic; }
+  .tk-call { color: #9bb7ff; }
 }
+
+/* The logo's teal strokes are too dark for the midnight theme */
+.dark .al-logo [fill="#007F7F"] { fill: #2fb8b0; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }

@@ -24,6 +24,7 @@ For each part, ask what goes **in**, what **process** is needed, what must be **
 ## Pseudocode
 **Pseudocode** looks like a program but isn't tied to one language. This algorithm finds the average of five marks and the highest one. Run it and read the trace table.
 
+::: others
 ```pseudocode inputs=62,85,47,91,70
 DECLARE Mark, Total, Highest, Count : INTEGER
 Total <- 0
@@ -38,10 +39,34 @@ NEXT Count
 OUTPUT "Average: ", Total / 5
 OUTPUT "Highest: ", Highest
 ```
+:::
+
+::: pearson
+```pearson inputs=62,85,47,91,70
+SET Total TO 0
+SET Highest TO 0
+FOR Count FROM 1 TO 5 DO
+    RECEIVE Mark FROM (INTEGER) KEYBOARD
+    SET Total TO Total + Mark
+    IF Mark > Highest THEN
+        SET Highest TO Mark
+    END IF
+END FOR
+SEND 'Average: ' & (Total / 5) TO DISPLAY
+SEND 'Highest: ' & Highest TO DISPLAY
+```
+:::
 
 ## Patterns to know
+::: others
 - **Totalling**: start at 0, then `Total <- Total + Number`
 - **Counting**: start at 0, then `Count <- Count + 1`
+:::
+
+::: pearson
+- **Totalling**: start at 0, then `SET Total TO Total + Number`
+- **Counting**: start at 0, then `SET Count TO Count + 1`
+:::
 - **Maximum**: start with the first value, or one lower than any value could be, then replace it whenever you find a larger one
 - **Minimum**: the same, with smaller values
 - **Average**: total divided by count

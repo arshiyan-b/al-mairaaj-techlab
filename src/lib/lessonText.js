@@ -7,8 +7,13 @@ export function parseBlocks(text) {
   const lines = text.split("\n"), blocks = [];
   let i = 0;
   const gather = (test, map) => { const out = []; while (i < lines.length && test(lines[i])) out.push(map(lines[i++])); return out; };
+  let only;
+  const push = blocks.push.bind(blocks);
+  blocks.push = (b) => push(only ? { ...b, only } : b);
   while (i < lines.length) {
     const line = lines[i];
+    // ::: pearson ... ::: is shown for that board's pseudocode only, and ::: others for the rest
+    if (line.startsWith(":::")) { only = line.slice(3).trim() || undefined; i++; continue; }
     if (!line.trim()) { i++; continue; }
     if (line.startsWith("```")) {
       const [lang, ...options] = line.slice(3).trim().split(" ");
@@ -22,9 +27,21 @@ export function parseBlocks(text) {
     else if (line.startsWith("|")) blocks.push({ type: "table", rows: gather((l) => l.startsWith("|"), splitRow) });
     else if (line.startsWith("- ")) blocks.push({ type: "list", items: gather((l) => l.startsWith("- "), (l) => l.slice(2)) });
     else if (/^\d+\. /.test(line)) blocks.push({ type: "steps", items: gather((l) => /^\d+\. /.test(l), (l) => l.replace(/^\d+\. /, "")) });
-    else blocks.push({ type: "text", text: gather((l) => l.trim() && !/^(```|## |> |\||- |\d+\. )/.test(l), (l) => l).join(" ") });
+    else blocks.push({ type: "text", text: gather((l) => l.trim() && !/^(```|:::|## |> |\||- |\d+\. )/.test(l), (l) => l).join(" ") });
   }
-  return blocks;
+  return [...blocks];
+}
+
+/** "[pearson] text" marks a term or question for one kind of pseudocode. */
+function tagged(item, field) {
+  const match = item[field].match(/^\[(\w+)\] (.*)$/);
+  return match ? { ...item, only: match[1], [field]: match[2] } : item;
+}
+
+/** A lesson as one course should see it, with the right kind of pseudocode. */
+export function lessonFor(lesson, dialect = "others") {
+  const keep = (list) => list.filter((x) => !x.only || x.only === dialect);
+  return { ...lesson, blocks: keep(lesson.blocks), terms: keep(lesson.terms), quiz: keep(lesson.quiz) };
 }
 
 export function parseLesson(slug, file) {
@@ -35,11 +52,11 @@ export function parseLesson(slug, file) {
   const [termText, quizText = ""] = rest.split(/^# Quiz$/m);
   const list = (s) => (s || "").split(",").map((x) => x.trim()).filter(Boolean);
 
-  const terms = termText.split("\n").filter((l) => l.includes(" :: ")).map((l) => { const [term, meaning] = l.split(" :: "); return { term, meaning }; });
+  const terms = termText.split("\n").filter((l) => l.includes(" :: ")).map((l) => { const [term, meaning] = l.split(" :: "); return tagged({ term, meaning }, "term"); });
   const quiz = [];
   for (const line of quizText.split("\n")) {
     const q = quiz[quiz.length - 1], body = line.slice(2).trim();
-    if (line.startsWith("? ")) quiz.push({ id: `${slug}-${quiz.length}`, lesson: slug, question: body, options: [] });
+    if (line.startsWith("? ")) quiz.push(tagged({ id: `${slug}-${quiz.length}`, lesson: slug, question: body, options: [] }, "question"));
     else if (line.startsWith("+ ")) q.options.push({ text: body, right: true });
     else if (line.startsWith("- ")) q.options.push({ text: body, right: false });
     else if (line.startsWith("! ")) q.why = body;

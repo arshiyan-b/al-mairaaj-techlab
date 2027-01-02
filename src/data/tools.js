@@ -1,18 +1,21 @@
-import { Binary, Braces, CircuitBoard, Code2, Database, Globe } from "lucide-react";
+import { Binary, Braces, CircuitBoard, Code2, Database, Globe, SquareTerminal } from "lucide-react";
 import { lazy } from "react";
 
+export const PEARSON_HOME = "/pearson/igcse-computer-science";
+
 export const TOOLS = [
-  { slug: "pseudocode", title: "Pseudocode", blurb: "Run Cambridge pseudocode and get a trace table for it.", Icon: Braces, Component: lazy(() => import("../tools/Pseudocode")) },
+  { slug: "pearson-pseudocode", to: `${PEARSON_HOME}/playground`, title: "Pearson pseudocode", blurb: "Run 4CP0 pseudocode, step through it and check your trace table.", Icon: SquareTerminal },
+  { slug: "pseudocode", title: "Cambridge pseudocode", blurb: "Run 2210, 0478 and 9618 pseudocode and get a trace table.", Icon: Braces, Component: lazy(() => import("../tools/Pseudocode")) },
   { slug: "python", title: "Python", blurb: "Write and run Python 3 without installing anything.", Icon: Code2, Component: lazy(() => import("../tools/Python")) },
   { slug: "sql", title: "SQL", blurb: "Query a practice database of students and classes.", Icon: Database, Component: lazy(() => import("../tools/Sql")) },
   { slug: "web", title: "Web page", blurb: "Write HTML, CSS and JavaScript beside the finished page.", Icon: Globe, Component: lazy(() => import("../tools/Web")) },
   { slug: "logic", title: "Logic gates", blurb: "Turn an expression into a circuit and a truth table.", Icon: CircuitBoard, Component: lazy(() => import("../tools/Logic")) },
   { slug: "numbers", title: "Number bases", blurb: "Convert denary, binary and hexadecimal, with the working.", Icon: Binary, Component: lazy(() => import("../tools/Numbers")) },
-];
+].map((t) => ({ to: `/tools/${t.slug}`, ...t }));
 export const findTool = (slug) => TOOLS.find((t) => t.slug === slug);
 
 /** Which tool runs each kind of code block in a lesson. */
-export const TOOL_FOR = { pseudocode: "pseudocode", python: "python", sql: "sql", html: "web", javascript: "web", logic: "logic" };
+export const TOOL_FOR = { pearson: "pearson-pseudocode", pseudocode: "pseudocode", python: "python", sql: "sql", html: "web", javascript: "web", logic: "logic" };
 
 const SIM = "https://simulators.almairaaj.com/";
 export const SIMULATORS = [

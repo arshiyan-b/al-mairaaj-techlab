@@ -9,6 +9,7 @@ A **subprogram** is a named block of code that you can run whenever you need it.
 - A **procedure** does a job.
 - A **function** works out a value and **returns** it.
 
+::: others
 ```pseudocode
 PROCEDURE Line(Length : INTEGER)
     DECLARE Count : INTEGER
@@ -28,13 +29,48 @@ CALL Line(10)
 OUTPUT "Area: ", Area(4, 2.5)
 CALL Line(10)
 ```
+:::
 
+::: pearson
+```pearson
+PROCEDURE Line (Size)
+BEGIN PROCEDURE
+    SET Stars TO ''
+    REPEAT Size TIMES
+        SET Stars TO Stars & '*'
+    END REPEAT
+    SEND Stars TO DISPLAY
+END PROCEDURE
+
+FUNCTION Area (Width, Height)
+BEGIN FUNCTION
+    RETURN Width * Height
+END FUNCTION
+
+Line (10)
+SEND 'Area: ' & Area (4, 2.5) TO DISPLAY
+Line (10)
+```
+:::
+
+::: others
 A procedure is run with `CALL`. A function is used inside another statement, because it stands for a value.
+:::
+
+::: pearson
+A procedure is run by writing its name. A function is used inside another command, because it stands for a value.
+:::
 
 ## Parameters and arguments
 A **parameter** is the name in the subprogram's first line, such as `Width`. An **argument** is the value you give it, such as 4.
 
+::: others
 CAIE A Level also uses two ways of passing them. **By value** gives the subprogram a copy. **By reference** (BYREF) gives it the variable itself, so a change lasts after the subprogram ends.
+:::
+
+::: pearson
+The arguments must be in the same order as the parameters.
+:::
 
 ## Local and global
 A **local** variable exists only inside its subprogram. A **global** variable can be used anywhere. Prefer local ones: nothing else can change them by accident.
@@ -71,7 +107,7 @@ Global variable :: A variable that can be used anywhere in the program.
 - Contain a loop
 - Be called more than once
 ! That is why a function is used inside an expression.
-? In OUTPUT Area(4, 2.5), what are 4 and 2.5?
+? In Area (4, 2.5), what are 4 and 2.5?
 + Arguments
 - Parameters
 - Local variables
@@ -83,9 +119,15 @@ Global variable :: A variable that can be used anywhere in the program.
 - They don't need a data type
 - They are saved when the program ends
 ! Each subprogram keeps its own.
-? Which statement runs a procedure called Menu in Cambridge pseudocode?
+? [others] Which statement runs a procedure called Menu in Cambridge pseudocode?
 + CALL Menu
 - RETURN Menu
 - OUTPUT Menu
 - DECLARE Menu
 ! Only procedures are run with CALL.
+? [pearson] How do you run a procedure called Menu in Pearson pseudocode?
++ Menu ()
+- CALL Menu
+- SEND Menu TO DISPLAY
+- RETURN Menu
+! The command set has no CALL. Write the name and brackets.

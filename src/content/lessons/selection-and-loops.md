@@ -1,12 +1,13 @@
 ---
 title: Selection and loops
-summary: Make decisions with IF and CASE, and repeat with FOR, WHILE and REPEAT.
+summary: Make decisions with IF, and repeat steps with the right kind of loop.
 tools: pseudocode, python
 ---
 
 Programs are built from three constructs: **sequence** (steps in order), **selection** (choosing) and **iteration** (repeating).
 
 ## IF
+::: others
 ```pseudocode inputs=67
 DECLARE Mark : INTEGER
 INPUT Mark
@@ -20,9 +21,26 @@ ELSE
     ENDIF
 ENDIF
 ```
+:::
+
+::: pearson
+```pearson inputs=67
+RECEIVE Mark FROM (INTEGER) KEYBOARD
+IF Mark >= 80 THEN
+    SEND 'Distinction' TO DISPLAY
+ELSE
+    IF Mark >= 50 THEN
+        SEND 'Pass' TO DISPLAY
+    ELSE
+        SEND 'Try again' TO DISPLAY
+    END IF
+END IF
+```
+:::
 
 Putting one IF inside another is **nesting**. Python has `elif` for this, and JavaScript has `else if`.
 
+::: others
 ## CASE
 Use CASE to compare one variable with several values.
 
@@ -36,15 +54,33 @@ CASE OF Choice
     OTHERWISE OUTPUT "Choose 1, 2 or 3"
 ENDCASE
 ```
+:::
 
-## Three kinds of loop
+::: pearson
+## Why nest?
+With separate IFs, every condition is tested even after the answer is known. With an IF inside an ELSE, the program stops testing as soon as one condition is true.
+:::
+
+## Kinds of loop
+::: others
 | Loop | Use it when | Runs at least once? |
 | FOR ... NEXT | You know how many times to repeat | Not always |
 | WHILE ... ENDWHILE | The test comes first | No |
 | REPEAT ... UNTIL | The test comes last | Yes |
+:::
+
+::: pearson
+| Loop | Use it when | Runs at least once? |
+| FOR ... END FOR | You know how many times to repeat, and need the counter | Not always |
+| REPEAT n TIMES ... END REPEAT | You know how many times, and don't need a counter | Not always |
+| FOR EACH ... END FOREACH | You want every item in an array or string | Not always |
+| WHILE ... END WHILE | The test comes first (pre-conditioned) | No |
+| REPEAT ... UNTIL | The test comes last (post-conditioned) | Yes |
+:::
 
 A WHILE loop carries on while its condition is **true**. A REPEAT loop stops when its condition becomes **true**.
 
+::: others
 ```pseudocode inputs=3,4,0
 DECLARE Number, Total : INTEGER
 Total <- 0
@@ -54,6 +90,18 @@ REPEAT
 UNTIL Number = 0
 OUTPUT "Total: ", Total
 ```
+:::
+
+::: pearson
+```pearson inputs=3,4,0
+SET Total TO 0
+REPEAT
+    RECEIVE Number FROM (INTEGER) KEYBOARD
+    SET Total TO Total + Number
+UNTIL Number = 0
+SEND 'Total: ' & Total TO DISPLAY
+```
+:::
 
 ## The same loops in Python
 Python has `for` and `while`, but no REPEAT. `range(1, 6)` counts from 1 to 5, because it stops before the last number.
@@ -80,7 +128,7 @@ for (let count = 1; count <= 5; count++) {
 - The loop runs once too many or once too few. Check the first and last values with a trace table.
 
 # Terms
-Selection :: Choosing which steps to carry out, with IF or CASE.
+Selection :: Choosing which steps to carry out, such as with IF.
 Iteration :: Repeating steps, with a loop.
 Nesting :: Putting one construct inside another.
 Count-controlled loop :: A loop that repeats a set number of times, such as FOR.
@@ -89,11 +137,11 @@ Condition-controlled loop :: A loop that repeats until a condition changes, such
 # Quiz
 ? Which loop always runs at least once?
 + REPEAT ... UNTIL
-- WHILE ... ENDWHILE
-- FOR ... NEXT
+- WHILE
+- FOR
 - None of them
 ! Its test comes after the steps.
-? How many times does FOR Count <- 3 TO 8 repeat?
+? A FOR loop counts from 3 to 8. How many times does it repeat?
 + 6
 - 5
 - 8
@@ -103,7 +151,7 @@ Condition-controlled loop :: A loop that repeats until a condition changes, such
 + FOR
 - WHILE
 - REPEAT
-- CASE
+- IF
 ! You know the number of repeats before you start.
 ? What does range(1, 6) give in Python?
 + 1, 2, 3, 4, 5

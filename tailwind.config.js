@@ -7,14 +7,16 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        sans: ['"Lexend Variable"', "system-ui", "sans-serif"],
+        display: ['"Bricolage Grotesque Variable"', "system-ui", "sans-serif"],
+        sans: ['"Figtree Variable"', "system-ui", "sans-serif"],
         mono: ['"JetBrains Mono Variable"', "ui-monospace", "monospace"],
       },
-      // The Al Mairaaj palette. Values for light and dark are in src/index.css.
+      // Values for light and dark are in src/index.css. "board" is the colour of
+      // the exam board whose page this is, set by a b-caie, b-akueb or b-pearson class.
       colors: {
-        page: v("page"), mist: v("mist"), ink: v("ink"), muted: v("muted"), line: v("line"),
-        sea: v("sea"), solid: v("solid"), onsolid: v("onsolid"), bad: v("bad"),
-        abyss: "#041b1c", deep: "#0b3b3a", haze: "#a9c6c2", marigold: "#f2b441", coral: "#ff8f73",
+        page: v("page"), card: v("card"), mist: v("mist"), ink: v("ink"), muted: v("muted"), line: v("line"),
+        sea: v("sea"), solid: v("solid"), onsolid: v("onsolid"), bad: v("bad"), good: v("good"), board: v("board"),
+        abyss: "#0a0c20", panel: "#12152f", haze: "#a9afd8", marigold: "#ffc247", coral: "#ff8e7a",
       },
     },
   },

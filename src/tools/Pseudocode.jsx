@@ -28,17 +28,17 @@ function Trace({ trace }) {
   );
 }
 
-export default function Pseudocode({ embedded = false }) {
+export default function Pseudocode() {
   const { state } = useLocation();
-  const sent = embedded ? null : state;
-  const [code, setCode] = useDraft(embedded ? "home-code" : "pseudocode", sent?.code, START);
-  const [inputs, setInputs] = useDraft(embedded ? "home-inputs" : "pseudocode-inputs", sent?.code !== undefined ? (sent.inputs || []).join("\n") : undefined, "5\n12\n8\n0");
-  const [result, setResult] = useState(() => (embedded ? run(code, toLines(inputs)) : null));
+  const sent = state;
+  const [code, setCode] = useDraft("pseudocode", sent?.code, START);
+  const [inputs, setInputs] = useDraft("pseudocode-inputs", sent?.code !== undefined ? (sent.inputs || []).join("\n") : undefined, "5\n12\n8\n0");
+  const [result, setResult] = useState(null);
   const go = () => setResult(run(code, toLines(inputs)));
   return (
     <div className="grid gap-6 lg:grid-cols-2">
       <div className="min-w-0 space-y-4">
-        <Editor label="Pseudocode" value={code} onChange={(v) => { setCode(v); if (result?.error) setResult({ ...result, error: null }); }} onRun={go} errorLine={result?.error?.line} height={embedded ? "15rem" : "26rem"} />
+        <Editor lang="pseudocode" label="Pseudocode" value={code} onChange={(v) => { setCode(v); if (result?.error) setResult({ ...result, error: null }); }} onRun={go} errorLine={result?.error?.line} height={"26rem"} />
         <Inputs value={inputs} onChange={setInputs} />
         <button type="button" onClick={go} className="btn-solid w-full sm:w-auto"><Play className="h-4 w-4" aria-hidden="true" /> Run</button>
       </div>
@@ -47,7 +47,7 @@ export default function Pseudocode({ embedded = false }) {
         <Output empty="Press Run to see what your program outputs.">{result?.output.join("\n")}</Output>
         {result?.trace.rows.length > 0 && <Trace trace={result.trace} />}
         {result?.notes.map((n) => <p key={n} className="text-sm text-muted">{n}</p>)}
-        {!embedded && (
+        {(
           <details className="rounded-2xl border border-line px-4 py-3">
             <summary className="cursor-pointer font-medium">What you can use</summary>
             <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm">

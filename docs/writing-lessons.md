@@ -47,7 +47,29 @@ A code block names its language, and can list the inputs it needs:
     INPUT Number
     ```
 
-The languages are `pseudocode`, `python`, `sql`, `html`, `javascript` and `logic`. Each gets a button that opens it in the matching tool.
+The languages are `pseudocode` (Cambridge), `pearson`, `python`, `sql`, `html`, `javascript` and `logic`. Each gets a button that opens it in the matching tool.
+
+## Different boards, different pseudocode
+
+Pearson 4CP0 has its own pseudocode. Wrap anything that only some students should see:
+
+    ::: pearson
+    ```pearson
+    SET Total TO 0
+    ```
+    :::
+
+    ::: others
+    ```pseudocode
+    Total <- 0
+    ```
+    :::
+
+A term or quiz question can start with `[pearson]` or `[others]` for the same reason. A subject chooses its side with `dialect` in `src/data/courses.js`.
+
+## Adding a playground program
+
+Add it to `src/data/pearsonExamples.js`. Write your own program: exam questions belong to Pearson. `npm test` runs every one.
 
 ## Linking it to a syllabus
 
