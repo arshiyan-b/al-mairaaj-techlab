@@ -57,6 +57,20 @@ SEND 'Highest: ' & Highest TO DISPLAY
 ```
 :::
 
+::: python
+```python inputs=62,85,47,91,70
+total = 0
+highest = 0
+for count in range(5):
+    mark = int(input())
+    total = total + mark
+    if mark > highest:
+        highest = mark
+print("Average:", total / 5)
+print("Highest:", highest)
+```
+:::
+
 ## Patterns to know
 ::: others
 - **Totalling**: start at 0, then `Total <- Total + Number`
@@ -66,6 +80,11 @@ SEND 'Highest: ' & Highest TO DISPLAY
 ::: pearson
 - **Totalling**: start at 0, then `SET Total TO Total + Number`
 - **Counting**: start at 0, then `SET Count TO Count + 1`
+:::
+
+::: python
+- **Totalling**: start at 0, then `total = total + number`
+- **Counting**: start at 0, then `count = count + 1`
 :::
 - **Maximum**: start with the first value, or one lower than any value could be, then replace it whenever you find a larger one
 - **Minimum**: the same, with smaller values

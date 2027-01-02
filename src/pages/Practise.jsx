@@ -24,7 +24,7 @@ export default function Practise() {
     <div className={`b-${board}`}>
       {course.dialect === "pearson" && <PearsonNav />}
       <div className="wrap pt-8">
-      <Crumbs items={[["Home", "/"], [course.boardLabel, `/${board}`], [`${course.class} ${course.short || course.title}`, course.path], ["Practise"]]} />
+      <Crumbs items={[[course.boardLabel, `/${board}`], [`${course.class} ${course.short || course.title}`, course.path], ["Practise"]]} />
       <h1 className="mb-8 mt-6 text-4xl">Practise {fullName(course)}</h1>
       <Quiz key={round.n} questions={round.questions} onFinish={finish} />
       {missed && <div className="mt-8 max-w-[44rem]">

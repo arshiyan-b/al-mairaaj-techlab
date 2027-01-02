@@ -12,7 +12,7 @@ export function parseBlocks(text) {
   blocks.push = (b) => push(only ? { ...b, only } : b);
   while (i < lines.length) {
     const line = lines[i];
-    // ::: pearson ... ::: is shown for that board's pseudocode only, and ::: others for the rest
+    // ::: pearson ... ::: is only for courses with that dialect. Name several with spaces: ::: pearson python
     if (line.startsWith(":::")) { only = line.slice(3).trim() || undefined; i++; continue; }
     if (!line.trim()) { i++; continue; }
     if (line.startsWith("```")) {
@@ -34,13 +34,13 @@ export function parseBlocks(text) {
 
 /** "[pearson] text" marks a term or question for one kind of pseudocode. */
 function tagged(item, field) {
-  const match = item[field].match(/^\[(\w+)\] (.*)$/);
+  const match = item[field].match(/^\[([\w ]+)\] (.*)$/);
   return match ? { ...item, only: match[1], [field]: match[2] } : item;
 }
 
 /** A lesson as one course should see it, with the right kind of pseudocode. */
 export function lessonFor(lesson, dialect = "others") {
-  const keep = (list) => list.filter((x) => !x.only || x.only === dialect);
+  const keep = (list) => list.filter((x) => !x.only || x.only.split(" ").includes(dialect));
   return { ...lesson, blocks: keep(lesson.blocks), terms: keep(lesson.terms), quiz: keep(lesson.quiz) };
 }
 

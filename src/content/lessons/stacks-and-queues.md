@@ -16,6 +16,7 @@ Check that the stack isn't full before a push, or empty before a pop. One pointe
 
 Stacks are used for undo, for the back button in a browser, and to remember where to return to when subprograms call each other.
 
+::: others
 ```pseudocode
 DECLARE Stack : ARRAY[1:5] OF STRING
 DECLARE Top : INTEGER
@@ -45,6 +46,37 @@ CALL Push("Physics")
 CALL Pop()
 CALL Pop()
 ```
+:::
+
+::: python
+```python
+SIZE = 5
+stack = [None] * SIZE
+top = -1
+
+def push(item):
+    global top
+    if top == SIZE - 1:
+        print("The stack is full")
+    else:
+        top = top + 1
+        stack[top] = item
+
+def pop():
+    global top
+    if top == -1:
+        print("The stack is empty")
+    else:
+        print("Removed", stack[top])
+        top = top - 1
+
+push("Home")
+push("Courses")
+push("Physics")
+pop()
+pop()
+```
+:::
 
 ## Queue
 A **queue** is first in, first out (**FIFO**), like a line at a shop.

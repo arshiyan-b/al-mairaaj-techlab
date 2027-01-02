@@ -30,7 +30,7 @@ SEND 'Total: Rs ' & Cost TO DISPLAY
 ```
 :::
 
-The same program in Python:
+In Python:
 
 ```python inputs=12
 PRICE = 150
@@ -51,7 +51,7 @@ console.log("Total: Rs " + cost);
 Input from a keyboard arrives as text. Python needs `int()` and JavaScript needs `Number()` to turn it into a number you can calculate with.
 
 ## Data types
-::: others
+::: others python
 | Type | Holds | Example | In Python |
 | INTEGER | Whole numbers | 42 | int |
 | REAL | Numbers with a decimal part | 3.5 | float |
@@ -89,6 +89,10 @@ Cambridge pseudocode has `LENGTH`, `UCASE`, `LCASE` and `SUBSTRING`. The first c
 
 ::: pearson
 Join text with `&`, and count its characters with `LENGTH (Name)`. Pick out one character with an index: `Name[0]` is the first, as in Python and JavaScript.
+:::
+
+::: python
+Join text with `+`, and count its characters with `len(name)`. Pick out one character with an index: `name[0]` is the first.
 :::
 
 # Terms

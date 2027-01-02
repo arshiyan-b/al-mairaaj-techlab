@@ -14,7 +14,7 @@ ORDER BY Mark DESC;`;
 function Results({ columns, values }) {
   return (
     <div>
-      <div className="max-h-[26rem] overflow-auto rounded-2xl border border-line" tabIndex={0} role="region" aria-label="Results">
+      <div className="max-h-[26rem] overflow-auto rounded-2xl border border-line bg-card" tabIndex={0} role="region" aria-label="Results">
         <table className="w-full border-collapse text-sm">
           <thead className="sticky top-0 bg-mist"><tr>{columns.map((c, i) => <th key={i} scope="col" className="border-b border-line px-4 py-2 text-left">{c}</th>)}</tr></thead>
           <tbody>{values.map((r, i) => <tr key={i} className="border-b border-line last:border-0">{r.map((v, j) => <td key={j} className="px-4 py-2">{v === null ? <span className="text-muted">NULL</span> : String(v)}</td>)}</tr>)}</tbody>

@@ -1,6 +1,10 @@
 import React, { useEffect } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { ChevronRight } from "lucide-react";
+import { findBoard } from "../lib/catalogue";
+
+/** The exam board whose pages these are, or undefined on the home page and shared pages. */
+export const useBoard = () => findBoard(useLocation().pathname.split("/")[1]);
 
 export function useTitle(title) {
   useEffect(() => { document.title = title ? `${title} | Tech Lab` : "Tech Lab | Al Mairaaj"; }, [title]);

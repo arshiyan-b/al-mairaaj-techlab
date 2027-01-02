@@ -40,6 +40,16 @@ SEND 'Accepted: ' & Mark TO DISPLAY
 ```
 :::
 
+::: python
+```python inputs=150,-4,73
+mark = int(input("Enter a mark from 0 to 100: "))
+while mark < 0 or mark > 100:
+    print("That isn't between 0 and 100. Try again")
+    mark = int(input())
+print("Accepted:", mark)
+```
+:::
+
 ## Verification
 **Verification** checks that data was copied correctly.
 
@@ -61,7 +71,7 @@ For a mark from 0 to 100:
 - A **run-time error** stops the program while it runs, such as dividing by zero.
 
 ## Trace tables
-A **trace table** records each variable as you follow an algorithm by hand. Give each variable a column, and one for the output. Write a value only when it changes, and don't skip lines because you think you know what they do. The pseudocode tool makes one for any program, so you can check yours.
+A **trace table** records each variable as you follow an algorithm by hand. Give each variable a column, and one for the output. Write a value only when it changes, and don't skip lines because you think you know what they do. Then run the program to see if you were right.
 
 # Terms
 Validation :: The program checking that data is sensible.

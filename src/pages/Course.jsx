@@ -18,7 +18,7 @@ export default function Course() {
   return (
     <div className={`b-${board}`}>
       <div className="border-b border-line bg-board/15"><div className="wrap pb-10 pt-7">
-      <Crumbs items={[["Home", "/"], [course.boardLabel, `/${board}`], [`${course.class} ${course.short || course.title}`]]} />
+      <Crumbs items={[[course.boardLabel, `/${board}`], [`${course.class} ${course.short || course.title}`]]} />
       <div className="mt-6 grid gap-8 lg:grid-cols-[1fr_22rem]">
         <div>
           <p className="text-lg text-muted">{course.boardLabel} {course.class}{course.classNote && `, ${course.classNote}`}</p>

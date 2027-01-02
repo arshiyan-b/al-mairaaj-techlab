@@ -56,7 +56,9 @@ INNER JOIN Class ON Student.ClassID = Class.ClassID
 ORDER BY Student.Name;
 ```
 
+::: others
 CAIE O Level and IGCSE use one table, so you don't need joins for those.
+:::
 
 ## Changing data
 ```sql

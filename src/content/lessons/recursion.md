@@ -14,6 +14,7 @@ It needs two things:
 ## Factorial
 5! means 5 × 4 × 3 × 2 × 1, which is the same as 5 × 4!. Each factorial uses a smaller one, and 0! is 1.
 
+::: others
 ```pseudocode inputs=5
 FUNCTION Factorial(Number : INTEGER) RETURNS INTEGER
     IF Number = 0 THEN
@@ -27,6 +28,19 @@ DECLARE Value : INTEGER
 INPUT Value
 OUTPUT Factorial(Value)
 ```
+:::
+
+::: python
+```python inputs=5
+def factorial(number):
+    if number == 0:
+        return 1
+    return number * factorial(number - 1)
+
+value = int(input("Number: "))
+print(factorial(value))
+```
+:::
 
 ## Winding and unwinding
 | Winding | Unwinding |

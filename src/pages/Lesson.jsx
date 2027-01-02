@@ -6,7 +6,7 @@ import { LESSONS } from "../lib/lessons";
 import { lessonFor } from "../lib/lessonText";
 import { saveScore } from "../lib/progress";
 import { Crumbs, useTitle } from "../ui/bits";
-import { TOOL_FOR, findSimulator, findTool } from "../data/tools";
+import { findSimulator, findTool, toolPath } from "../data/tools";
 import Prose from "../ui/Prose";
 import Quiz from "../ui/Quiz";
 import Flashcards from "../ui/Flashcards";
@@ -26,6 +26,8 @@ export default function Lesson() {
   if (!lesson) return <NotFound />;
 
   const points = topic.points.filter((p) => p.lessons.includes(slug));
+  const own = { pearson: "pearson-pseudocode", python: "python" }[course.dialect];
+  const tools = [...new Set(lesson.tools.map((t) => (t === "pseudocode" && own ? own : t)))].map(findTool);
   const next = topic.lessons[topic.lessons.indexOf(slug) + 1];
   const open = (t) => { setTab(t); window.scrollTo(0, 0); };
   return (
@@ -61,10 +63,10 @@ export default function Lesson() {
               {points.map((p) => <li key={p.number}>{p.number} {p.title}</li>)}
             </ul>
           </section>
-          {(lesson.tools.length > 0 || lesson.sims.length > 0) && <section>
+          {(tools.length > 0 || lesson.sims.length > 0) && <section>
             <h2 className="text-lg">Try it</h2>
             <ul className="mt-2 space-y-2">
-              {lesson.tools.map((t) => (t === "pseudocode" && course.dialect ? TOOL_FOR[course.dialect] : t)).map((t) => <li key={t}><Link to={findTool(t).to} className="link">{findTool(t).title} tool</Link></li>)}
+              {tools.map((t) => <li key={t.slug}><Link to={toolPath(t, board)} className="link">{t.title} tool</Link></li>)}
               {lesson.sims.map((s) => <li key={s}><a href={findSimulator(s).url} target="_blank" rel="noopener" className="link">{findSimulator(s).title} simulator <ExternalLink className="inline h-3.5 w-3.5" aria-label="opens in a new tab" /></a></li>)}
             </ul>
           </section>}

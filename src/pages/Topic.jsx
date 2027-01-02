@@ -23,7 +23,7 @@ export default function Topic() {
     <div className={`b-${board}`}>
       {course.dialect === "pearson" && <PearsonNav />}
       <div className="wrap pt-8">
-      <Crumbs items={[["Home", "/"], [course.boardLabel, `/${board}`], [`${course.class} ${course.short || course.title}`, course.path], [`${course.topicWord} ${topic.number}`]]} />
+      <Crumbs items={[[course.boardLabel, `/${board}`], [`${course.class} ${course.short || course.title}`, course.path], [`${course.topicWord} ${topic.number}`]]} />
       <p className="mt-6 text-lg text-muted">{fullName(course)}, {course.topicWord.toLowerCase()} {topic.number}</p>
       <h1 className="mt-1 text-4xl sm:text-5xl">{topic.title}</h1>
       <p className="mt-3 text-muted">{paper.title}</p>

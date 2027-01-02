@@ -65,6 +65,8 @@ Pearson 4CP0 has its own pseudocode. Wrap anything that only some students shoul
     ```
     :::
 
+Pearson's A Level and ICT subjects use `::: python` in the same way. Name several with spaces: `::: pearson python`.
+
 A term or quiz question can start with `[pearson]` or `[others]` for the same reason. A subject chooses its side with `dialect` in `src/data/courses.js`.
 
 ## Adding a playground program

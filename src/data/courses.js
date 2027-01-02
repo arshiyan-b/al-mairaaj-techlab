@@ -9,6 +9,9 @@
 // Lesson names are file names in src/content/lessons. Only link a lesson that
 // really covers the point: students see the link as "this is on your syllabus".
 //
+// `dialect` picks the code a subject's lessons show: "pearson" (4CP0 pseudocode),
+// "python", or Cambridge pseudocode if it is left out.
+//
 // Titles and numbers come from the boards' own documents, linked in `source`.
 
 const CAMBRIDGE = "https://www.cambridgeinternational.org/Images/";
@@ -604,7 +607,7 @@ export const BOARDS = [
 `,
       },
       {
-        slug: "igcse-ict", class: "IGCSE", title: "Information and Communication Technology", short: "ICT", codes: ["4IT1"],
+        slug: "igcse-ict", class: "IGCSE", title: "Information and Communication Technology", short: "ICT", codes: ["4IT1"], dialect: "python",
         exams: "Exams since 2019", source: PEARSON + "International%20GCSE/General/Pearson-Edexcel-International-GCSE-9-1-ICT-Feb-2017.pdf",
         syllabus: `
 # Paper 1: Written paper | 1 hour 30 minutes | | 50%
@@ -618,7 +621,7 @@ export const BOARDS = [
 `,
       },
       {
-        slug: "international-a-level-computer-science", class: "International A Level", title: "Computer Science", codes: ["XCP01", "YCP01"],
+        slug: "international-a-level-computer-science", class: "International A Level", title: "Computer Science", codes: ["XCP01", "YCP01"], dialect: "python",
         codeNote: "XCP01 is the AS, YCP01 the full A Level",
         exams: "New syllabus, for teaching from September 2026", source: PEARSON + "International%20Advanced%20Level/computer-science/2026/specification-and-sample-assessments/ial-computer-science-specification.pdf",
         syllabus: `
@@ -703,7 +706,7 @@ export const BOARDS = [
 `,
       },
       {
-        slug: "international-a-level-information-technology", class: "International A Level", title: "Information Technology", codes: ["XIT11", "YIT11"],
+        slug: "international-a-level-information-technology", class: "International A Level", title: "Information Technology", codes: ["XIT11", "YIT11"], dialect: "python",
         codeNote: "XIT11 is the AS, YIT11 the full A Level",
         exams: "Exams since 2019", source: PEARSON + "International%20Advanced%20Level/Information-Technology/2018/specification-and-sample-assessment/International-AL-Information-Technology-Spec.pdf",
         syllabus: `

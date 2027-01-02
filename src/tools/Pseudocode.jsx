@@ -17,7 +17,7 @@ function Trace({ trace }) {
   return (
     <section aria-label="Trace table">
       <h2 className="text-sm font-medium">Trace table</h2>
-      <div className="mt-1.5 max-h-[22rem] overflow-auto rounded-2xl border border-line" tabIndex={0}>
+      <div className="mt-1.5 max-h-[22rem] overflow-auto rounded-2xl border border-line bg-card" tabIndex={0}>
         <table className="w-full border-collapse font-mono text-sm">
           <thead className="sticky top-0 bg-mist"><tr>{trace.columns.map((c) => <th key={c} scope="col" className="border-b border-line px-4 py-2 text-left">{c}</th>)}</tr></thead>
           <tbody>{trace.rows.map((r, i) => <tr key={i} className="border-b border-line last:border-0">{trace.columns.map((c) => <td key={c} className="h-9 px-4">{r[c] ?? ""}</td>)}</tr>)}</tbody>

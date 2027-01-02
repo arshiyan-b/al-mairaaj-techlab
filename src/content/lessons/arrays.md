@@ -32,12 +32,26 @@ SEND Names TO DISPLAY
 ```
 :::
 
+::: python
+```python
+names = ["Ali", "Sara", "Hamza"]
+for index in range(len(names) - 1, -1, -1):
+    print(names[index])
+names[1] = "Maryam"
+print(names)
+```
+:::
+
 ::: others
 `ARRAY[1:3]` says the first index is 1 and the last is 3. Asking for `Names[4]` is an error.
 :::
 
 ::: pearson
 The first index is 0, so three names are at positions 0, 1 and 2. Asking for `Names[3]` would be an error. `&` adds an item to the end.
+:::
+
+::: python
+The first index is 0, so three names are at positions 0, 1 and 2. Asking for `names[3]` would be an error.
 :::
 
 ## Two dimensions
@@ -66,6 +80,17 @@ FOR Row FROM 0 TO 2 DO
     END FOR
     SEND 'Row ' & Row & ' adds up to ' & Total TO DISPLAY
 END FOR
+```
+:::
+
+::: python
+```python
+grid = [[1, 2, 3, 4], [2, 4, 6, 8], [3, 6, 9, 12]]
+for row in range(3):
+    total = 0
+    for column in range(4):
+        total = total + grid[row][column]
+    print("Row", row, "adds up to", total)
 ```
 :::
 

@@ -13,6 +13,10 @@ Syllabuses differ here. CAIE O Level and IGCSE need linear search and bubble sor
 You need linear search, binary search, bubble sort and merge sort.
 :::
 
+::: python
+Each method has its own strengths. Learn how they work, and when you would choose each one.
+:::
+
 ## Linear search
 Check each item in turn until you find the one you want or reach the end. It works on any list, in any order, but it is slow for a long one.
 
@@ -62,6 +66,24 @@ IF Found THEN
 ELSE
     SEND 'Not in the list' TO DISPLAY
 END IF
+```
+:::
+
+::: python
+```python inputs=42
+numbers = [17, 8, 42, 23, 4]
+target = int(input("Find: "))
+index = 0
+found = False
+while index < len(numbers) and not found:
+    if numbers[index] == target:
+        found = True
+    else:
+        index = index + 1
+if found:
+    print("Found at position", index)
+else:
+    print("Not in the list")
 ```
 :::
 
@@ -120,7 +142,21 @@ SEND Numbers TO DISPLAY
 ```
 :::
 
-::: others
+::: python
+```python
+numbers = [17, 8, 42, 23, 4]
+swapped = True
+while swapped:
+    swapped = False
+    for index in range(len(numbers) - 1):
+        if numbers[index] > numbers[index + 1]:
+            numbers[index], numbers[index + 1] = numbers[index + 1], numbers[index]
+            swapped = True
+print(numbers)
+```
+:::
+
+::: others python
 ## Insertion sort
 Take the items one at a time and slide each into its place among those already sorted, like arranging cards in your hand. It is quick when the list is nearly in order.
 
@@ -136,7 +172,7 @@ Split the list in half again and again until each part has one item. Then merge 
 Linear search :: Checks each item in turn until the target is found or the list ends.
 Binary search :: Repeatedly halves an ordered list by checking its middle item.
 Bubble sort :: Compares neighbours and swaps them until a pass makes no swaps.
-[others] Insertion sort :: Puts each item into its correct place among those already sorted.
+[others python] Insertion sort :: Puts each item into its correct place among those already sorted.
 Merge sort :: Splits a list into single items, then merges them back in order.
 
 # Quiz

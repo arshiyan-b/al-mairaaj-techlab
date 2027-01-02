@@ -14,7 +14,7 @@ function Gate({ op, on }) {
   const shape = op === "NOT" ? "M-20-16L16 0L-20 16Z" : op.includes("AND") ? AND_SHAPE : OR_SHAPE;
   const tip = op === "NOT" ? 16 : op.includes("AND") ? 20 : 22;
   return (
-    <g strokeWidth="2.5" className={on ? "fill-marigold stroke-ink" : "fill-page stroke-ink"}>
+    <g strokeWidth="2.5" className={on ? "fill-marigold stroke-ink" : "fill-card stroke-ink"}>
       <path d={shape} className={on ? "text-abyss" : ""} />
       {op === "XOR" && <path d="M-31-20Q-19 0-31 20" fill="none" />}
       {negated && <circle cx={tip + 5} cy="0" r="5" />}
@@ -70,12 +70,12 @@ export default function Logic() {
               {names.map((n) => <button key={n} type="button" aria-pressed={values[n] === 1} onClick={() => setSet({ ...set, [n]: 1 - values[n] })}
                 className={`min-h-[44px] rounded-xl px-4 font-mono font-semibold ${values[n] ? "bg-marigold text-abyss" : "bg-mist"}`}>{n} = {values[n]}</button>)}
             </div>
-            <div className="mt-3 overflow-x-auto rounded-2xl border border-line p-3" tabIndex={0} role="region" aria-label="Circuit"><Circuit tree={result.tree} values={values} /></div>
+            <div className="mt-3 overflow-x-auto rounded-2xl border border-line bg-card p-3" tabIndex={0} role="region" aria-label="Circuit"><Circuit tree={result.tree} values={values} /></div>
             <p className="mt-2 text-sm text-muted">Press an input to switch it. Yellow wires carry a 1.</p>
           </section>
           <section aria-labelledby="truth" className="min-w-0">
             <h2 id="truth" className="text-xl">Truth table</h2>
-            <div className="mt-3 max-h-[32rem] overflow-auto rounded-2xl border border-line" tabIndex={0} role="region" aria-label="Truth table">
+            <div className="mt-3 max-h-[32rem] overflow-auto rounded-2xl border border-line bg-card" tabIndex={0} role="region" aria-label="Truth table">
               <table className="w-full border-collapse text-center font-mono">
                 <thead className="sticky top-0 bg-mist"><tr>{result.table.names.map((n) => <th key={n} scope="col" className="px-3 py-2">{n}</th>)}<th scope="col" className="border-l border-line px-3 py-2">Output</th></tr></thead>
                 <tbody>{result.table.rows.map((r, i) => (

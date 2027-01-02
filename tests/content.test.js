@@ -59,6 +59,14 @@ test("Python examples run", { skip: spawnSync("python3", ["--version"]).status !
   }
 });
 
+test("nothing from Cambridge appears in a Pearson lesson", () => {
+  for (const c of COURSES.filter((x) => x.board === "pearson")) for (const slug of c.lessons) {
+    const l = lessonFor(lessons.find((x) => x.slug === slug), c.dialect);
+    assert.ok(c.dialect && !l.blocks.some((b) => b.lang === "pseudocode"), `${c.path} ${slug}`);
+    assert.doesNotMatch(JSON.stringify([l.summary, l.blocks, l.terms, l.quiz]), /CAIE|Cambridge|DECLARE |AKUEB/, `${c.path} ${slug}`);
+    assert.ok(l.quiz.length >= 4 && l.terms.length >= 4, slug);
+  }
+});
 test("each board's students see only their own pseudocode", () => {
   for (const c of COURSES.filter((x) => x.dialect === "pearson")) for (const slug of c.lessons) {
     const l = lessonFor(lessons.find((x) => x.slug === slug), "pearson");

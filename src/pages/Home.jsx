@@ -23,7 +23,6 @@ export default function Home() {
   return (
     <>
       <section className="relative">
-        <div className="dots absolute inset-0 -z-10" />
         <div className="wrap grid items-center gap-12 pb-16 pt-12 lg:grid-cols-[1.05fr_1fr] lg:pb-20 lg:pt-16">
           <div>
             <h1 className="text-[2.75rem] sm:text-6xl xl:text-7xl">Computer Science, set out by your exam board</h1>
@@ -40,7 +39,7 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="wrap pt-10">
+      <section id="boards" className="wrap pt-10">
         <h2 className="text-4xl">Find your subject</h2>
         <div className="mt-7 grid gap-6 lg:grid-cols-3">{BOARDS.map((b) => <BoardCard key={b.id} board={b} />)}</div>
       </section>

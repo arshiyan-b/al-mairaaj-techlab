@@ -53,11 +53,25 @@ Line (10)
 ```
 :::
 
+::: python
+```python
+def line(size):
+    print("*" * size)
+
+def area(width, height):
+    return width * height
+
+line(10)
+print("Area:", area(4, 2.5))
+line(10)
+```
+:::
+
 ::: others
 A procedure is run with `CALL`. A function is used inside another statement, because it stands for a value.
 :::
 
-::: pearson
+::: pearson python
 A procedure is run by writing its name. A function is used inside another command, because it stands for a value.
 :::
 
@@ -68,7 +82,7 @@ A **parameter** is the name in the subprogram's first line, such as `Width`. An 
 CAIE A Level also uses two ways of passing them. **By value** gives the subprogram a copy. **By reference** (BYREF) gives it the variable itself, so a change lasts after the subprogram ends.
 :::
 
-::: pearson
+::: pearson python
 The arguments must be in the same order as the parameters.
 :::
 
@@ -131,3 +145,9 @@ Global variable :: A variable that can be used anywhere in the program.
 - SEND Menu TO DISPLAY
 - RETURN Menu
 ! The command set has no CALL. Write the name and brackets.
+? [python] Which line runs a Python function called menu?
++ menu()
+- def menu():
+- run menu
+- return menu
+! The def line only creates the function. Its name with brackets runs it.

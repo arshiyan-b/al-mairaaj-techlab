@@ -4,7 +4,8 @@ import { Play } from "lucide-react";
 import { run } from "../lib/pseudocode";
 import { run as runPearson } from "../lib/pearson";
 import Code from "./Code";
-import { TOOL_FOR, findTool } from "../data/tools";
+import { TOOL_FOR, findTool, toolPath } from "../data/tools";
+import { useBoard } from "./bits";
 
 /** **bold** and `code` inside a line of text. */
 export function Inline({ text }) {
@@ -20,14 +21,14 @@ const RUN = { pseudocode: run, pearson: (code, inputs) => runPearson(code, { inp
 
 function CodeBlock({ lang, code, inputs }) {
   const [output, setOutput] = useState(null);
-  const tool = findTool(TOOL_FOR[lang]);
+  const tool = findTool(TOOL_FOR[lang]), board = useBoard();
   const show = () => { const r = RUN[lang](code, inputs); setOutput(r.error ? [...r.output, r.error.message] : r.output); };
   return (
     <figure className="overflow-hidden rounded-2xl border border-line bg-abyss text-[#eff1ff]">
       <figcaption className="flex flex-wrap items-center gap-2 border-b border-white/10 bg-panel px-4 py-2 text-[0.9375rem] text-haze">
         <span className="mr-auto">{LANGUAGE[lang]}{inputs.length > 0 && <span>, with inputs {inputs.join(", ")}</span>}</span>
         {RUN[lang] && <button type="button" onClick={show} className="inline-flex min-h-[36px] items-center gap-1.5 rounded-full bg-marigold px-4 font-semibold text-abyss"><Play className="h-3.5 w-3.5" aria-hidden="true" /> Run</button>}
-        {tool && <Link to={tool.to} state={{ code, inputs, lang }} className="inline-flex min-h-[36px] items-center rounded-full bg-white/10 px-4 font-semibold text-[#eff1ff] hover:bg-white/20">Edit and run</Link>}
+        {tool && <Link to={toolPath(tool, board?.id)} state={{ code, inputs, lang }} className="inline-flex min-h-[36px] items-center rounded-full bg-white/10 px-4 font-semibold text-[#eff1ff] hover:bg-white/20">Edit and run</Link>}
       </figcaption>
       <Code code={code} lang={lang} className="p-4" />
       {output && (

@@ -38,6 +38,18 @@ END IF
 ```
 :::
 
+::: python
+```python inputs=67
+mark = int(input("Mark: "))
+if mark >= 80:
+    print("Distinction")
+elif mark >= 50:
+    print("Pass")
+else:
+    print("Try again")
+```
+:::
+
 Putting one IF inside another is **nesting**. Python has `elif` for this, and JavaScript has `else if`.
 
 ::: others
@@ -56,7 +68,7 @@ ENDCASE
 ```
 :::
 
-::: pearson
+::: pearson python
 ## Why nest?
 With separate IFs, every condition is tested even after the answer is known. With an IF inside an ELSE, the program stops testing as soon as one condition is true.
 :::
@@ -76,6 +88,14 @@ With separate IFs, every condition is tested even after the answer is known. Wit
 | FOR EACH ... END FOREACH | You want every item in an array or string | Not always |
 | WHILE ... END WHILE | The test comes first (pre-conditioned) | No |
 | REPEAT ... UNTIL | The test comes last (post-conditioned) | Yes |
+:::
+
+::: python
+| Loop | Use it when | Runs at least once? |
+| for | You know how many times to repeat, or want every item in a list | Not always |
+| while | You repeat until something changes | No |
+
+Some languages and flowcharts also have a loop that tests at the end, often called REPEAT ... UNTIL. It always runs at least once.
 :::
 
 A WHILE loop carries on while its condition is **true**. A REPEAT loop stops when its condition becomes **true**.
@@ -100,6 +120,17 @@ REPEAT
     SET Total TO Total + Number
 UNTIL Number = 0
 SEND 'Total: ' & Total TO DISPLAY
+```
+:::
+
+::: python
+```python inputs=3,4,0
+total = 0
+number = int(input())
+while number != 0:
+    total = total + number
+    number = int(input())
+print("Total:", total)
 ```
 :::
 

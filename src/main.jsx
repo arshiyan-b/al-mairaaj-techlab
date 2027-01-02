@@ -33,6 +33,8 @@ ReactDOM.createRoot(document.getElementById("root")).render(
             <Route path="past-papers" element={<PastPapers />} />
           </Route>
           <Route path=":board" element={<Board />} />
+          <Route path=":board/tools" element={<Tools />} />
+          <Route path=":board/tools/:tool" element={<Tool />} />
           <Route path=":board/:course" element={<Course />} />
           <Route path=":board/:course/practise" element={<Practise />} />
           <Route path=":board/:course/:topic" element={<Topic />} />
