@@ -1,9 +1,10 @@
-import React, { useEffect, useMemo, useRef, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { Pause, Play } from "lucide-react";
 import Code from "./Code";
 import { replay, run } from "../lib/pearson";
 import { PEARSON_HOME } from "../data/tools";
+import { useMoving } from "../lib/motion";
 
 const PROGRAM = `SET Marks TO [62, 85, 47, 91]
 SET Highest TO Marks[0]
@@ -17,8 +18,9 @@ SEND 'Highest: ' & Highest TO DISPLAY`;
 /** A real program running one line at a time. */
 export default function StepDemo() {
   const { steps } = useMemo(() => run(PROGRAM), []);
-  const still = useRef(typeof matchMedia !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches);
-  const [at, setAt] = useState(still.current ? steps.length - 1 : 0), [going, setGoing] = useState(!still.current);
+  const moving = useMoving();
+  const [at, setAt] = useState(moving ? 0 : steps.length - 1), [going, setGoing] = useState(moving);
+  useEffect(() => setGoing(moving), [moving]);
   useEffect(() => {
     if (!going) return undefined;
     const t = setTimeout(() => setAt((n) => (n + 1) % steps.length), at === steps.length - 1 ? 3200 : 950);

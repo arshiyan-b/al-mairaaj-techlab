@@ -7,10 +7,13 @@ export default function Flashcards({ terms }) {
   return (
     <div className="max-w-[44rem]">
       <p className="text-sm text-muted">Card {at + 1} of {terms.length}</p>
-      <button type="button" onClick={() => setOpen(!open)} aria-live="polite" className="mt-2 flex min-h-[15rem] w-full flex-col items-center justify-center gap-4 card p-8 text-center">
-        <span className="font-display text-3xl font-bold">{card.term}</span>
-        {open ? <span className="max-w-md text-lg">{card.meaning}</span> : <span className="text-muted">Say what it means, then press to check</span>}
+      <button key={at} type="button" onClick={() => setOpen(!open)} className="flip mt-2 block w-full text-center">
+        <span className={`flip-in min-h-[15rem] ${open ? "turned" : ""}`}>
+          <span aria-hidden={open} className="card flex flex-col items-center justify-center gap-4 p-8"><span className="font-display text-3xl font-bold">{card.term}</span><span className="text-muted">Say what it means, then press to check</span></span>
+          <span aria-hidden={!open} className="card flex flex-col items-center justify-center gap-4 border-board p-8"><span className="font-display text-xl font-bold text-board">{card.term}</span><span className="max-w-md text-lg">{card.meaning}</span></span>
+        </span>
       </button>
+      <p role="status" className="sr-only">{open ? card.meaning : ""}</p>
       <div className="mt-4 flex gap-3">
         <button type="button" onClick={() => move(-1)} className="btn-line flex-1">Previous card</button>
         <button type="button" onClick={() => move(1)} className="btn-solid flex-1">Next card</button>

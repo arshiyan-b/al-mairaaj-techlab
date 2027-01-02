@@ -4,6 +4,8 @@ import { Check, FileText } from "lucide-react";
 import { findCourse, fullName } from "../lib/catalogue";
 import { PASS, rememberCourse, useProgress } from "../lib/progress";
 import { Bar, Crumbs, useTitle } from "../ui/bits";
+import Scene from "../ui/Scene";
+import { scenesFor } from "../lib/scenes";
 import NotFound from "./NotFound";
 
 export default function Course() {
@@ -37,30 +39,33 @@ export default function Course() {
 
       </div></div>
 
-      {course.papers.map((paper) => (
+      {course.papers.map((paper) => { const scenes = scenesFor(paper.topics.map((t) => t.title)); return (
         <section key={paper.title} className="wrap pt-14">
           <h2 className="text-3xl sm:text-4xl">{paper.title}</h2>
           <ul className="mt-2 flex flex-wrap gap-x-6 text-muted">{paper.facts.map((f) => <li key={f}>{f}</li>)}</ul>
           {paper.note && <p className="mt-1 text-muted">{paper.note}</p>}
           <ol className="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-            {paper.topics.map((t) => {
+            {paper.topics.map((t, i) => {
               const ok = passed(t.lessons);
               return (
                 <li key={t.slug}>
-                  <Link to={`${course.path}/${t.slug}`} className="card group flex h-full gap-4 p-5 hover:border-board">
-                    <span className="w-9 flex-shrink-0 font-mono text-2xl font-semibold leading-7 text-board"><span className="sr-only">{course.topicWord} </span>{t.number}</span>
+                  <Link to={`${course.path}/${t.slug}`} className="card lively group flex h-full overflow-hidden sm:flex-col">
+                    <Scene name={scenes[i]} className="w-28 flex-shrink-0 rounded-l-[inherit] sm:w-full sm:rounded-b-none sm:rounded-t-[inherit]" />
+                    <span className="flex flex-1 gap-3 self-center p-4 sm:w-full sm:gap-4 sm:self-auto sm:p-5">
+                    <span className="w-7 flex-shrink-0 sm:w-9 font-mono text-xl font-semibold leading-7 text-board sm:text-2xl sm:leading-7"><span className="sr-only">{course.topicWord} </span>{t.number}</span>
                     <span className="flex-1">
                       <span className="text-lg font-semibold leading-7 group-hover:underline">{t.title}</span>
                       <span className="block text-sm text-muted">{t.lessons.length ? `${t.lessons.length} ${t.lessons.length === 1 ? "lesson" : "lessons"}${ok ? `, ${ok} passed` : ""}` : "No lessons yet"}</span>
                     </span>
                     {t.lessons.length > 0 && ok === t.lessons.length && <span className="grid h-7 w-7 flex-shrink-0 place-items-center rounded-full bg-marigold text-abyss"><Check className="h-4 w-4" aria-label="All passed" /></span>}
+                    </span>
                   </Link>
                 </li>
               );
             })}
           </ol>
         </section>
-      ))}
+      ); })}
     </div>
   );
 }

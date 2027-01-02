@@ -1,9 +1,12 @@
 import React, { useEffect } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, BookOpenText, Check, FileText, History, SquareTerminal } from "lucide-react";
+import { ArrowRight, Check, FileText, SquareTerminal } from "lucide-react";
 import { COURSE, PLAYGROUND, PearsonNav } from "./shared";
 import { PASS, rememberCourse, useProgress } from "../../lib/progress";
 import { Bar, useTitle } from "../../ui/bits";
+import Scene from "../../ui/Scene";
+import { SceneCard } from "../../ui/Cards";
+import { scenesFor } from "../../lib/scenes";
 import { EXAMPLES, findExample } from "../../data/pearsonExamples";
 import { PAPERS } from "../../data/pearsonPapers";
 import { COMMANDS } from "../../data/pearsonCommands";
@@ -16,6 +19,7 @@ const ABOUT = {
   5: "How devices connect, and how networks stay secure.",
   6: "What new technology means for people and the environment.",
 };
+const SCENES = scenesFor(COURSE.topics.map((t) => t.title));
 const START = ["bubble", "prime", "hunt-average"];
 
 export default function Hub() {
@@ -46,35 +50,33 @@ export default function Hub() {
         </div>
       </div>
 
-      <section className="wrap grid gap-5 pt-12 lg:grid-cols-[1.6fr_1fr_1fr]">
-        <div className="card p-7">
-          <SquareTerminal className="h-8 w-8 text-board" aria-hidden="true" />
-          <h2 className="mt-4 text-3xl"><Link to={PLAYGROUND} className="hover:underline">Pseudocode playground</Link></h2>
+      <section className="wrap grid gap-5 pt-12 lg:grid-cols-[1.1fr_1fr] lg:grid-rows-2">
+        <div className="card lively flex flex-col overflow-hidden lg:row-span-2">
+          <Scene name="trace" className="h-40 rounded-t-[inherit] sm:h-44" />
+          <div className="p-6">
+          <h2 className="text-3xl"><Link to={PLAYGROUND} className="whole">Pseudocode playground</Link></h2>
           <p className="mt-2 text-muted">Runs Pearson's commands, not Cambridge's. Step through a program line by line, or fill in its trace table and have it checked.</p>
           <p className="mt-5 text-sm text-muted">Start with one of {EXAMPLES.length} programs</p>
-          <ul className="mt-2 flex flex-wrap gap-2">{START.map((id) => <li key={id}><Link to={`${PLAYGROUND}?example=${id}`} className="chip">{findExample(id).title}</Link></li>)}</ul>
+          <ul className="relative mt-2 flex flex-wrap gap-2">{START.map((id) => <li key={id}><Link to={`${PLAYGROUND}?example=${id}`} className="chip">{findExample(id).title}</Link></li>)}</ul>
+          </div>
         </div>
-        <Link to={`${COURSE.path}/command-set`} className="card group p-7 hover:border-board">
-          <BookOpenText className="h-8 w-8 text-board" aria-hidden="true" /><h2 className="mt-4 text-3xl group-hover:underline">Command set</h2>
-          <p className="mt-2 text-muted">All {COMMANDS.reduce((n, g) => n + g.items.length, 0)} forms on the sheet you get in the exam, explained and ready to run.</p>
-        </Link>
-        <Link to={`${COURSE.path}/past-papers`} className="card group p-7 hover:border-board">
-          <History className="h-8 w-8 text-board" aria-hidden="true" /><h2 className="mt-4 text-3xl group-hover:underline">Past papers</h2>
-          <p className="mt-2 text-muted">What {PAPERS.length} papers asked about algorithms, from {PAPERS.at(-1).series} to {PAPERS[0].series}.</p>
-        </Link>
+        <SceneCard side to={`${COURSE.path}/command-set`} scene="commands" title="Command set" as="h2" text={`All ${COMMANDS.reduce((n, g) => n + g.items.length, 0)} forms on the sheet you get in the exam, explained and ready to run.`} />
+        <SceneCard side to={`${COURSE.path}/past-papers`} scene="papers" title="Past papers" as="h2" text={`What ${PAPERS.length} papers asked about algorithms, from ${PAPERS.at(-1).series} to ${PAPERS[0].series}.`} />
       </section>
 
       <section id="topics" className="wrap pt-20">
         <h2 className="text-4xl">The six topics</h2>
         <p className="mt-2 text-lg text-muted">Both papers can ask about any of them.</p>
         <ol className="mt-7 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-          {COURSE.topics.map((t) => {
+          {COURSE.topics.map((t, i) => {
             const ok = passed(t.lessons);
             return (
-              <li key={t.slug} className="card flex flex-col p-7">
+              <li key={t.slug} className="card lively flex flex-col overflow-hidden">
+                <Scene name={SCENES[i]} className="rounded-t-[inherit]" />
+                <div className="flex flex-1 flex-col p-6">
                 <div className="flex items-start gap-4">
                   <span className="grid h-12 w-12 flex-shrink-0 place-items-center rounded-2xl bg-board/15 font-display text-2xl font-bold text-board">{t.number}</span>
-                  <div><h3 className="pt-1 text-2xl"><Link to={`${COURSE.path}/${t.slug}`} className="hover:underline">{t.title}</Link></h3><p className="mt-1.5 leading-snug text-muted">{ABOUT[t.number]}</p></div>
+                  <div><h3 className="pt-1 text-2xl"><Link to={`${COURSE.path}/${t.slug}`} className="whole">{t.title}</Link></h3><p className="mt-1.5 leading-snug text-muted">{ABOUT[t.number]}</p></div>
                 </div>
                 <ul className="mt-5 flex-1 border-t border-line pt-3">
                   {t.points.map((p) => (
@@ -84,6 +86,7 @@ export default function Hub() {
                 <Link to={`${COURSE.path}/${t.slug}`} className="mt-4 flex items-center gap-2 self-start font-semibold text-board hover:underline">
                   {ok > 0 && ok === t.lessons.length ? <><Check className="h-5 w-5" aria-hidden="true" /> All {ok} passed</> : <>{t.lessons.length} {t.lessons.length === 1 ? "lesson" : "lessons"}{ok > 0 && `, ${ok} passed`} <ArrowRight className="h-5 w-5" aria-hidden="true" /></>}
                 </Link>
+                </div>
               </li>
             );
           })}

@@ -5,6 +5,7 @@ import Logo from "./Logo";
 import SearchDialog from "./SearchDialog";
 import Background from "./Background";
 import { useBoard } from "./bits";
+import { isMoving, toggleMoving, useMoving } from "../lib/motion";
 import { BOARDS, byClass } from "../lib/catalogue";
 import { PEARSON_HOME, toolsFor } from "../data/tools";
 
@@ -67,25 +68,16 @@ const SubjectLinks = ({ board }) => byClass(board).map((g) => (
   </div>
 ));
 
-/** Whether the background moves. It starts still for people who ask for less motion. */
-function useMotion() {
-  const [moving, setMoving] = useState(() => {
-    try { const saved = localStorage.getItem("techlab-motion"); if (saved) return saved === "on"; } catch { /* private window */ }
-    return !matchMedia("(prefers-reduced-motion: reduce)").matches;
-  });
-  const toggle = () => { try { localStorage.setItem("techlab-motion", moving ? "off" : "on"); } catch { /* private window */ } setMoving(!moving); };
-  return [moving, toggle];
-}
-
 export default function Layout() {
   const [menu, setMenu] = useState(false), [searching, setSearching] = useState(false);
-  const { pathname, hash } = useLocation(), board = useBoard(), [moving, toggleMotion] = useMotion();
+  const { pathname, hash } = useLocation(), board = useBoard(), moving = useMoving(), main = useRef(null);
   // Overviews get the full background. Lessons, quizzes and tools get a faint one.
   const calm = !["/", "/tools", board && `/${board.id}`, `${PEARSON_HOME}`].includes(pathname);
   useEffect(() => { setMenu(false); setSearching(false); 
     const target = hash && !hash.includes("=") && document.getElementById(hash.slice(1));
     if (target) target.scrollIntoView(); else window.scrollTo(0, 0);
   }, [pathname, hash]);
+  useEffect(() => { if (isMoving()) main.current.animate?.([{ opacity: 0 }, { opacity: 1 }], { duration: 220, easing: "ease-out" }); }, [pathname]);
   useEffect(() => {
     const onKey = (e) => { if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") { e.preventDefault(); setSearching(true); } };
     window.addEventListener("keydown", onKey);
@@ -140,7 +132,7 @@ export default function Layout() {
         )}
       </header>
 
-      <main id="main" className="flex-1"><Suspense fallback={<Loading />}><Outlet /></Suspense></main>
+      <main ref={main} id="main" className="flex-1"><Suspense fallback={<Loading />}><Outlet /></Suspense></main>
 
       <footer className="relative mt-24 border-t border-line bg-card">
         <div className="wrap grid gap-10 py-14 sm:grid-cols-2 lg:grid-flow-col lg:auto-cols-fr">
@@ -162,7 +154,7 @@ export default function Layout() {
         </div>
         <div className="border-t border-line"><div className="wrap flex flex-wrap items-center justify-between gap-x-8 gap-y-2 py-4 text-sm text-muted">
           <p>Tech Lab is independent. It isn't endorsed by {board ? board.label : "Cambridge, AKU-EB or Pearson"}.</p>
-          <button type="button" onClick={toggleMotion} className="inline-flex min-h-[44px] items-center gap-2 font-medium hover:text-ink">{moving ? <Pause className="h-4 w-4" aria-hidden="true" /> : <Play className="h-4 w-4" aria-hidden="true" />} {moving ? "Pause the background" : "Play the background"}</button>
+          <button type="button" onClick={toggleMoving} className="inline-flex min-h-[44px] items-center gap-2 font-medium hover:text-ink">{moving ? <Pause className="h-4 w-4" aria-hidden="true" /> : <Play className="h-4 w-4" aria-hidden="true" />} {moving ? "Pause all movement" : "Turn movement on"}</button>
         </div></div>
       </footer>
       {searching && <SearchDialog board={board} onClose={() => setSearching(false)} />}

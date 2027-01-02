@@ -75,6 +75,61 @@
 /* The logo's teal strokes are too dark for the midnight theme */
 .dark .al-logo [fill="#007F7F"] { fill: #2fb8b0; }
 
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+/* Movement. src/lib/motion.js puts .still on the page when it is paused, or when
+   the device asks for less motion. */
+.stage text { font: 600 15px "JetBrains Mono Variable", ui-monospace, monospace; }
+.stage text.big { font-size: 22px; font-weight: 700; }
+.stage text.small { font-size: 12px; }
+.stage text.tiny { font-size: 11px; }
+.stage .mv { transition: transform .5s cubic-bezier(.3, .8, .3, 1), opacity .35s, fill .3s, stroke .3s, stroke-dashoffset .5s; }
+.stage .turn { transition: transform .7s linear; }
+.stage .pop { transform-box: fill-box; transform-origin: center; animation: pop .35s ease-out; }
+@keyframes pop { from { transform: scale(1.5); } }
+
+/* A card you can open: a signal runs round its edge while it is pointed at, the
+   same signal that runs along the tracks in the background. */
+@property --run { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.lively { position: relative; transition: transform .25s cubic-bezier(.3, .8, .3, 1), border-color .25s, box-shadow .25s; }
+.lively::after {
+  content: ""; position: absolute; inset: 0; z-index: 1; border-radius: inherit; padding: 2.5px; pointer-events: none; opacity: 0; transition: opacity .25s;
+  background: conic-gradient(from var(--run), transparent 62%, rgb(var(--board)) 88%, rgb(var(--solid)) 97%, transparent);
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
 }
+.lively:active { transform: scale(.985); }
+.lively:focus-visible::after { opacity: 1; animation: run 2.2s linear infinite; }
+@media (hover: hover) {
+  .lively:hover { transform: translateY(-4px); box-shadow: 0 14px 30px -14px rgb(var(--board) / .55); }
+  .lively:hover::after { opacity: 1; animation: run 2.2s linear infinite; }
+}
+@keyframes run { to { --run: 360deg; } }
+
+/* Pictures of the simulators drift slowly, and come closer when pointed at */
+.drift { overflow: hidden; }
+.drift img { animation: drift 16s ease-in-out infinite alternate; transition: scale .5s; }
+.group:hover .drift img { scale: 1.07; }
+@keyframes drift { from { transform: scale(1.03) translate(-1%, 1%); } to { transform: scale(1.1) translate(2.5%, -2%); } }
+
+.roll { animation: roll .45s cubic-bezier(.3, .8, .3, 1); }
+@keyframes roll { from { transform: translateY(100%); opacity: 0; } }
+
+/* Lists that change when you choose something, one row after another */
+.deal > * { animation: deal .35s cubic-bezier(.3, .8, .3, 1) backwards; animation-delay: calc(min(var(--i, 0), 14) * 28ms); }
+@keyframes deal { from { opacity: 0; transform: translateY(10px); } }
+
+.deal-one { animation: deal .35s cubic-bezier(.3, .8, .3, 1); }
+
+/* Makes a whole card open its main link, while the other links in it still work */
+.whole::before { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+
+.flip { perspective: 1400px; }
+.flip-in { display: grid; transform-style: preserve-3d; transition: transform .55s cubic-bezier(.3, .8, .3, 1); }
+.flip-in > * { grid-area: 1 / 1; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.flip-in > :last-child, .flip-in.turned { transform: rotateY(180deg); }
+
+.right { animation: right .4s ease-out; }
+@keyframes right { 40% { transform: scale(1.025); } }
+.wrong { animation: wrong .35s ease-out; }
+@keyframes wrong { 25% { transform: translateX(-7px); } 55% { transform: translateX(6px); } 80% { transform: translateX(-3px); } }
+
+.still *, .still *::before, .still *::after { animation: none !important; transition: none !important; }
+.still .lively:hover, .still .lively:active { transform: none; }

@@ -168,7 +168,7 @@ export default function Playground() {
           <h2 className="text-4xl">Programs to start from</h2>
           <p className="mt-2 text-lg text-muted">All written for Tech Lab, to practise what 4CP0 papers ask for.</p>
           <ul className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {GROUPS.map((g) => <li key={g.id} className={g.id === "hunt" ? "sm:col-span-2" : ""}><button type="button" onClick={() => setPicking(g.id)} className={`card h-full w-full p-5 text-left hover:border-board ${g.id === "hunt" ? "bg-board/15" : ""}`}>
+            {GROUPS.map((g) => <li key={g.id} className={g.id === "hunt" ? "sm:col-span-2" : ""}><button type="button" onClick={() => setPicking(g.id)} className={`card lively h-full w-full p-5 text-left ${g.id === "hunt" ? "bg-board/15" : ""}`}>
               <span className="flex items-baseline justify-between gap-3 font-display text-xl font-bold">{g.title}<span className="text-board">{EXAMPLES.filter((e) => e.group === g.id).length}</span></span><span className="mt-1 block leading-snug text-muted">{g.blurb}</span></button></li>)}
           </ul>
           <p className="mt-8">Not sure how to write something? <Link to={`${COURSE.path}/command-set`} className="link">Look it up in the command set</Link>.</p>

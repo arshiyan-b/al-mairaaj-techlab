@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { ChevronRight } from "lucide-react";
 import { findBoard } from "../lib/catalogue";
@@ -27,9 +27,15 @@ export function Crumbs({ items }) {
 
 /** A coloured bar that fills as quizzes are passed. */
 export function Bar({ done, of, label }) {
+  const box = useRef(null), [seen, setSeen] = useState(false);
+  useEffect(() => {
+    const o = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setSeen(true); o.disconnect(); } });
+    o.observe(box.current);
+    return () => o.disconnect();
+  }, []);
   return (
-    <div role="img" aria-label={label} className="h-2 overflow-hidden rounded-full bg-line">
-      <div className="h-full rounded-full bg-marigold transition-[width]" style={{ width: `${of ? (done / of) * 100 : 0}%` }} />
+    <div ref={box} role="img" aria-label={label} className="h-2 overflow-hidden rounded-full bg-line">
+      <div className="h-full rounded-full bg-marigold transition-[width] duration-1000 ease-out" style={{ width: `${of && seen ? (done / of) * 100 : 0}%` }} />
     </div>
   );
 }

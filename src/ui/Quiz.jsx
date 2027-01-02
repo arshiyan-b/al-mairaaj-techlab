@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Check, X } from "lucide-react";
 import { Inline } from "./Prose";
+import { Bar } from "./bits";
 
 export const shuffle = (list) => {
   const a = [...list];
@@ -40,14 +41,15 @@ export default function Quiz({ questions, onFinish }) {
   return (
     <div className="max-w-[44rem]">
       <p className="text-sm text-muted">Question {at + 1} of {deck.length}</p>
-      <h2 className="mt-2 text-2xl sm:text-3xl"><Inline text={q.question} /></h2>
-      <ul className="mt-5 space-y-2.5">
-        {q.options.map((o) => {
+      <div className="mt-2"><Bar done={at + (picked ? 1 : 0)} of={deck.length} label={`${at + (picked ? 1 : 0)} of ${deck.length} answered`} /></div>
+      <h2 className="mt-5 text-2xl sm:text-3xl"><Inline text={q.question} /></h2>
+      <ul key={q.id} className="deal mt-5 space-y-2.5">
+        {q.options.map((o, i) => {
           const shown = picked && (o.right || o === picked);
           return (
-            <li key={o.text}>
+            <li key={o.text} style={{ "--i": i }}>
               <button type="button" onClick={() => pick(o)} aria-disabled={!!picked}
-                className={`flex min-h-[52px] w-full items-center gap-3 rounded-2xl border-2 bg-card px-5 py-2.5 text-left ${shown ? (o.right ? "border-good bg-good/10" : "border-bad") : `border-line ${picked ? "opacity-60" : "hover:border-sea"}`}`}>
+                className={`flex min-h-[52px] w-full items-center gap-3 rounded-2xl border-2 bg-card px-5 py-2.5 text-left transition-colors ${shown ? (o.right ? "right border-good bg-good/10" : "wrong border-bad") : `border-line ${picked ? "opacity-60" : "hover:border-sea"}`}`}>
                 <span className="flex-1"><Inline text={o.text} /></span>
                 {shown && (o.right ? <Check className="h-5 w-5 text-good" aria-label="Correct answer" /> : <X className="h-5 w-5 text-bad" aria-label="Your answer, which is wrong" />)}
               </button>

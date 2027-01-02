@@ -32,6 +32,8 @@ Everything under `/caie`, `/akueb` or `/pearson` shows that board only: its menu
 
 Python waits at `input()` with the help of a small service worker, `public/python-input-sw.js`. It needs HTTPS (or localhost). Without it, the tool asks for the inputs before running.
 
+The pictures on cards are in `src/ui/Scene.jsx`, and `src/lib/scenes.js` picks one for each topic from the words in its title. They only run while on the screen. “Pause all movement” in the footer stops them and the background, and the site starts still on devices set to reduce motion.
+
 The moving background is `src/ui/Background.jsx`. It is faint on lessons and tools, and students can pause it from the footer.
 
 Addresses are `/board/subject/topic/lesson`, for example `/caie/o-level-computer-science/3-hardware/cpu`.

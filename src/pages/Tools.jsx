@@ -1,6 +1,7 @@
 import React, { Suspense } from "react";
-import { Link, Navigate, useLocation, useParams } from "react-router-dom";
+import { Navigate, useLocation, useParams } from "react-router-dom";
 import { findTool, toolsFor } from "../data/tools";
+import { ToolCards } from "../ui/Cards";
 import { Crumbs, useBoard, useTitle } from "../ui/bits";
 import { Loading } from "../ui/Layout";
 import NotFound from "./NotFound";
@@ -14,16 +15,7 @@ export function Tools() {
       {board && <Crumbs items={[[board.label, `/${board.id}`], ["Tools"]]} />}
       <h1 className={`text-6xl ${board ? "mt-6" : ""}`}>{board ? `Tools for ${board.label}` : "Tools"}</h1>
       <p className="mt-3 text-lg text-muted">Everything runs in your browser, with nothing to install.</p>
-      <ul className="mt-10 grid gap-4 md:grid-cols-2">
-        {toolsFor(board?.id).map(({ slug, to, title, blurb, Icon }) => (
-          <li key={slug}>
-            <Link to={to} className="card group flex h-full items-center gap-5 p-6 hover:border-board">
-              <Icon className="h-8 w-8 flex-shrink-0 text-board" aria-hidden="true" />
-              <span><span className="font-display text-xl font-bold">{title}</span><span className="block text-muted">{blurb}</span></span>
-            </Link>
-          </li>
-        ))}
-      </ul>
+      <ToolCards tools={toolsFor(board?.id)} className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3" />
     </div>
   );
 }

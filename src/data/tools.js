@@ -4,13 +4,13 @@ import { lazy } from "react";
 export const PEARSON_HOME = "/pearson/igcse-computer-science";
 
 export const TOOLS = [
-  { slug: "pearson-pseudocode", boards: ["pearson"], to: `${PEARSON_HOME}/playground`, title: "Pearson pseudocode", blurb: "Run 4CP0 pseudocode, step through it and check your trace table.", Icon: SquareTerminal },
-  { slug: "pseudocode", boards: ["caie", "akueb"], title: "Cambridge pseudocode", blurb: "Run 2210, 0478 and 9618 pseudocode and get a trace table.", Icon: Braces, Component: lazy(() => import("../tools/Pseudocode")) },
-  { slug: "python", title: "Python", blurb: "Write and run Python 3 without installing anything.", Icon: Code2, Component: lazy(() => import("../tools/Python")) },
-  { slug: "sql", title: "SQL", blurb: "Query a practice database of students and classes.", Icon: Database, Component: lazy(() => import("../tools/Sql")) },
-  { slug: "web", title: "Web page", blurb: "Write HTML, CSS and JavaScript beside the finished page.", Icon: Globe, Component: lazy(() => import("../tools/Web")) },
-  { slug: "logic", title: "Logic gates", blurb: "Turn an expression into a circuit and a truth table.", Icon: CircuitBoard, Component: lazy(() => import("../tools/Logic")) },
-  { slug: "numbers", title: "Number bases", blurb: "Convert denary, binary and hexadecimal, with the working.", Icon: Binary, Component: lazy(() => import("../tools/Numbers")) },
+  { slug: "pearson-pseudocode", scene: "trace", boards: ["pearson"], to: `${PEARSON_HOME}/playground`, title: "Pearson pseudocode", blurb: "Run 4CP0 pseudocode, step through it and check your trace table.", Icon: SquareTerminal },
+  { slug: "pseudocode", scene: "table", boards: ["caie", "akueb"], title: "Cambridge pseudocode", blurb: "Run 2210, 0478 and 9618 pseudocode and get a trace table.", Icon: Braces, Component: lazy(() => import("../tools/Pseudocode")) },
+  { slug: "python", scene: "python", title: "Python", blurb: "Write and run Python 3 without installing anything.", Icon: Code2, Component: lazy(() => import("../tools/Python")) },
+  { slug: "sql", scene: "sql", title: "SQL", blurb: "Query a practice database of students and classes.", Icon: Database, Component: lazy(() => import("../tools/Sql")) },
+  { slug: "web", scene: "web", title: "Web page", blurb: "Write HTML, CSS and JavaScript beside the finished page.", Icon: Globe, Component: lazy(() => import("../tools/Web")) },
+  { slug: "logic", scene: "logic", title: "Logic gates", blurb: "Turn an expression into a circuit and a truth table.", Icon: CircuitBoard, Component: lazy(() => import("../tools/Logic")) },
+  { slug: "numbers", scene: "numbers", title: "Number bases", blurb: "Convert denary, binary and hexadecimal, with the working.", Icon: Binary, Component: lazy(() => import("../tools/Numbers")) },
 ].map((t) => ({ to: `/tools/${t.slug}`, ...t }));
 /** The tools for one board, each opening inside that board's pages. With no board, all of them. */
 export const toolsFor = (board) => TOOLS.filter((t) => !board || !t.boards || t.boards.includes(board)).map((t) => ({ ...t, to: toolPath(t, board) }));
